@@ -74,6 +74,7 @@ JSON-tiedostoissa, joten sivut generoituvat staattisesti.
 /blogi, /blogi/[slug]        14 artikkelia (kaikki sähköaiheisia)
 /tietoa, /tietosuoja, /kayttoehdot
 /admin                       sisällönhallinta (ks. varoitus alla)
+/api/kettu                   Kettu-botin chat-rajapinta (ei sivu)
 tulossa: /vakuutukset /internet
 ```
 
@@ -106,6 +107,9 @@ ensimmäistä yhteensä.
 | `lib/data.ts` | korttien ja sisällön lukukerros, `SITE`-vakio |
 | `lib/features.ts` | vertikaalien näkyvyyskytkimet |
 | `lib/track.ts`, `lib/analytics.ts` | klikkiseuranta ja GA4-tunnus |
+| `lib/kettu-context.ts` | Kettu-botin tietopohja, ainoa sallittu hintalähde |
+| `app/api/kettu/route.ts` | Kettu-botin API-reitti ja järjestelmäkehote |
+| `components/KettuChat.tsx` | alakulman chat-kupla |
 | `components/energy/ElectricityExperience.tsx` | vertailun ydin |
 | `components/energy/PlanCard.tsx` | sopimuskortti |
 | `components/CookieConsent.tsx` | evästesuostumus + Consent Mode |
@@ -371,6 +375,48 @@ sivulle jää kelluvaa nappia. Suostumuksen voi silti perua alatunnisteen
 (`lib/analytics.ts`). **Sitä linkkiä ei saa poistaa** ilman korvaavaa tapaa
 avata ikkuna — peruuttamisen on oltava yhtä helppoa kuin antamisen
 (GDPR 7 art. 3).
+
+## Kettu-botti — alakulman avustaja
+
+Lisätty 13.12.2026 Jessen pyynnöstä, esikuvana Hehkun "Hehkuttaja".
+Kolme tiedostoa: `lib/kettu-context.ts` (tietopohja),
+`app/api/kettu/route.ts` (rajapinta ja kehote), `components/KettuChat.tsx`
+(kupla). Mountattu `app/layout.tsx`:ään, eli näkyy joka sivulla.
+
+**Vaatii `ANTHROPIC_API_KEY`-ympäristömuuttujan.** Paikallisesti
+`.env.local`, tuotannossa Vercelin Settings → Environment Variables.
+Avain tulee voimaan vasta seuraavassa julkaisussa. Ilman avainta sivusto
+toimii normaalisti ja kupla kertoo kävijälle, ettei Kettu nyt vastaa.
+Malli on `claude-haiku-5-5`, vaihdettavissa yhdeltä riviltä reitissä.
+
+**Hintasääntö on sama kuin muualla, ja se on toteutettu kehotteessa.**
+Malli saa jokaisessa pyynnössä `buildKettuContext()`-taulukon ja kielto
+puhua yhdestäkään luvusta sen ulkopuolelta. Jos kehotteen kieltoja
+löysää, botti alkaa vastata koulutusaineistonsa hinnoilla, jotka ovat
+vanhoja ja eri yhtiöiltä. Kävijä ei näe eroa. Se on sama virhe kuin
+Hehku-tapaus lokakuussa 2026, mutta automatisoituna.
+
+**Botti ei laske, laskuri laskee.** Kokonaishinta riippuu kulutuksesta,
+jota botti ei tiedä. Kehote ohjaa laskuriin sen sijaan että arvaisi.
+Älä pyydä mallia laskemaan euromääriä.
+
+**Kustannus.** Konteksti on noin 3 100 tokenia ja säännöt noin 1 100,
+eli noin 4 200 syötetokenia per viesti, ja vastaus enintään 450.
+Haikulla se on suuruusluokkaa puoli senttiä viestiltä. Reitti on
+julkinen, joten kulu on katettu kolmella rajalla (viestin pituus,
+keskustelun pituus, vastauksen pituus). **Ne eivät ole väärinkäytön
+esto vaan katto laskulle.** Jos botti otetaan tosissaan käyttöön,
+seuraava askel on Vercelin palomuuri tai erillinen rate limit
+IP-kohtaisesti, koska serverless-funktioiden muisti ei säily
+pyyntöjen välillä eikä muistinvarainen laskuri siksi toimisi.
+
+**Kupla ei ilmesty ennen evästevalintaa** eikä mene `StickyApply`-napin
+päälle mobiilissa. Z-indeksit: evästeikkuna 80, Kettu 70, StickyApply 30.
+Älä nosta Kettua kahdeksaankymmeneen.
+
+**Vastuuvapauslauseke kuplan alalaidassa on pakollinen.** Kielimalli voi
+erehtyä myös oikealla datalla, eikä sivuston lupaus lukujen
+paikkansapitävyydestä saa ulottua koneen puheeseen ilman varausta.
 
 ## Keskeneräiset asiat
 

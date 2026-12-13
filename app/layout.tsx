@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
+import KettuChat from "@/components/KettuChat";
 import { GA_CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { OG_IMAGE, SITE } from "@/lib/data";
 import "./globals.css";
@@ -185,6 +186,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="sisalto">{children}</main>
         <Footer />
         <CookieConsent />
+        {/*
+          KETTU-KUPLA.
+
+          Juurilayoutissa eikä sähkösivulla, koska kysymys sähkön
+          hinnasta herää myös blogiartikkelissa ja sopimussivulla, eli
+          juuri siellä mistä kävijä muuten poistuisi Googleen.
+          Komponentti piilottaa itsensä, kunnes evästevalinta on tehty,
+          ja renderoi itsensä portaalilla suoraan bodyyn.
+
+          HUOM: vaatii `ANTHROPIC_API_KEY`-ympäristömuuttujan. Ilman
+          sitä kupla näkyy mutta kertoo kävijälle, ettei Kettu vastaa.
+          Ks. app/api/kettu/route.ts.
+        */}
+        <KettuChat />
         {/*
           VERCEL WEB ANALYTICS.
 
