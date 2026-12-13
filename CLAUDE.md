@@ -411,18 +411,35 @@ IP-kohtaisesti, koska serverless-funktioiden muisti ei säily
 pyyntöjen välillä eikä muistinvarainen laskuri siksi toimisi.
 
 **Kuplalla on kolme tilaa (Jessen päätös 13.12.2026, esikuva Hehku).**
+Se on kiinni sivun **oikeassa reunassa**, ei keskellä.
 
-| Tila | Mitä näkyy | Mistä siihen pääsee |
-|---|---|---|
-| kurkistus | tervehdys, kaksi ehdotusta, hakupalkki | oletus, 1,5 s viiveellä |
-| auki | koko keskustelu | ehdotus, hakupalkki tai nimen klikkaus |
-| piilossa | pyöreä Kettu-nappi | kurkistuksen rasti |
+| Tila | Työpöytä | Mobiili | Mistä siihen pääsee |
+|---|---|---|---|
+| kurkistus | tervehdys, kaksi ehdotusta, hakupalkki | pelkkä pieni Kettu | oletus, 1,5 s viiveellä |
+| auki | koko keskustelu | koko keskustelu | ehdotus, hakupalkki tai tervehdyksen klikkaus |
+| piilossa | pieni Kettu | pieni Kettu | kurkistuksen rasti |
 
-**Kupla on valmiiksi auki, eikä sitä saa muuttaa pelkäksi palloksi.**
-Suljettu pallo vaatii klikin ennen kuin kävijä tietää mitä botti osaa,
-eikä kukaan klikkaa selvittääkseen sen. Hakupalkki on kuplan alla omana
-elementtinään samasta syystä: kirjoittaminen avaa keskustelun, eli
-ensimmäistä viestiä ennen on yksi klikki vähemmän.
+**Työpöydällä kupla on valmiiksi auki, eikä sitä saa muuttaa pelkäksi
+napiksi.** Suljettu nappi vaatii klikin ennen kuin kävijä tietää mitä
+botti osaa, eikä kukaan klikkaa selvittääkseen sen. Hakupalkki on
+kuplan alla omana elementtinään samasta syystä: kirjoittaminen avaa
+keskustelun, eli ensimmäistä viestiä ennen on yksi klikki vähemmän.
+
+**Mobiilissa kurkistus on piilotettu (`sm:`-raja).** Kortti ja
+hakupalkki veisivät puhelimen ruudulta noin 170 pikseliä, ja
+alalaidassa on jo `StickyApply`. Kolmas kelluva elementti sen päällä
+peittäisi sisältöä juuri sillä laitteella, jolla tilaa on vähiten.
+Nappi avaa saman keskustelun, eli mitään ei jää saavuttamatta.
+
+**Maskotti on pelkkä kasvokuva ilman ympyrää, laattaa tai taustaa.**
+Ympyrän sisään leikattuna Kettu muuttuu profiilikuvaksi, ja ne
+tunnistetaan käyttöliittymäkalusteeksi eikä brändiksi. Kuva erottuu
+pudotusvarjolla. Tunnus luettiin molemmilla pohjilla: kirkkaus on
+riittävä sekä vaalealla kortilla että ember-otsikkopalkissa, joten
+laattaa ei tarvita kummassakaan.
+
+Kurkistuksen teksti on tasan yksi lause, "Moi! Nimeni on Kettu. Miten
+voin auttaa?". Nimeä ei toisteta erikseen lauseen edessä.
 
 Hehkulta on otettu rakenne ja käyttäytyminen, ei väriä, typografiaa
 eikä maskottia. Kopioitu ulkoasu näyttäisi siltä, että sivuston

@@ -90,8 +90,7 @@ const EHDOTUKSET = [
 /** Kurkistuksessa näkyy kaksi ensimmäistä, keskustelussa kaikki. */
 const KURKISTUS_EHDOTUKSET = EHDOTUKSET.slice(0, 2);
 
-const TERVEHDYS_LYHYT =
-  "Moi! Olen Kettu, Kettukilpailutuksen avustaja. Miten voin auttaa?";
+const TERVEHDYS_LYHYT = "Moi! Nimeni on Kettu. Miten voin auttaa?";
 
 const TERVEHDYS =
   "Moi, olen Kettu. Autan sähkösopimuksen valinnassa ja kerron mitä vertailun luvut tarkoittavat. Omat euromääräsi saat laskurista: /sahkosopimukset";
@@ -282,7 +281,7 @@ export default function KettuChat() {
         uudelleen, ja etsiminen on juuri se hetki, jolloin kävijä
         huomaa olevansa tekemässä jotain muuta kuin mitä tuli tekemään.
       */}
-      <div className="absolute inset-x-0 bottom-[84px] mx-auto flex w-[calc(100%-1.5rem)] max-w-[430px] flex-col items-stretch gap-2.5 md:bottom-6">
+      <div className="absolute bottom-[84px] right-4 flex flex-col items-end gap-2.5 md:bottom-6 md:right-6">
         {tila === "auki" && (
           <Keskustelu
             viestit={viestit}
@@ -297,37 +296,38 @@ export default function KettuChat() {
           />
         )}
 
-        {tila === "kurkistus" && (
-          <Kurkistus onAvaa={avaa} onSulje={sulje} onEhdotus={(k) => void laheta(k)} />
-        )}
-
         {/*
-          HAKUPALKKI ON OMA ELEMENTTINSÄ KUPLAN ALLA.
+          MOBIILISSA VAIN PIENI NAPPI (Jessen päätös 13.12.2026).
 
-          Tämä on Hehkun ratkaisun paras yksityiskohta. Tavallisessa
-          chat-kuplassa kenttä on vasta paneelin sisällä, eli kävijän on
-          ensin avattava jotain voidakseen kirjoittaa. Tässä kenttä on
-          heti käytettävissä, ja kirjoittaminen itsessään avaa
-          keskustelun. Yksi klikki vähemmän ennen ensimmäistä viestiä.
+          Kurkistuskortti ja hakupalkki vievät puhelimen ruudulta noin
+          170 pikseliä korkeutta, eli ison osan siitä mitä kävijä
+          kerrallaan näkee. Alalaidassa on jo `StickyApply`, ja kolmas
+          kelluva elementti sen päällä peittäisi sisältöä juuri sillä
+          laitteella, jolla tilaa on vähiten. Työpöydällä tilaa on,
+          joten siellä kurkistus näkyy kokonaan.
 
-          Palkki on piilossa vain silloin, kun kävijä on sulkenut koko
-          kuplan.
+          Nappi avaa saman keskustelun, eli mitään ei jää mobiilissa
+          saavuttamatta. Vain houkutin on pienempi.
         */}
-        {tila !== "piilossa" && (
-          <Hakupalkki
-            syote={syote}
-            setSyote={setSyote}
-            odottaa={odottaa}
-            onLahetys={() => void laheta(syote)}
-            onTarkennus={avaa}
-          />
+        {tila === "kurkistus" && (
+          <>
+            <div className="hidden w-[380px] flex-col gap-2.5 sm:flex">
+              <Kurkistus onAvaa={avaa} onSulje={sulje} onEhdotus={(k) => void laheta(k)} />
+              <Hakupalkki
+                syote={syote}
+                setSyote={setSyote}
+                odottaa={odottaa}
+                onLahetys={() => void laheta(syote)}
+                onTarkennus={avaa}
+              />
+            </div>
+            <div className="sm:hidden">
+              <KettuNappi onClick={avaa} />
+            </div>
+          </>
         )}
 
-        {tila === "piilossa" && (
-          <div className="flex justify-end">
-            <KettuNappi onClick={avaa} />
-          </div>
-        )}
+        {tila === "piilossa" && <KettuNappi onClick={avaa} />}
       </div>
     </div>,
     document.body
@@ -358,20 +358,19 @@ function Kurkistus({
       </button>
 
       <div className="flex items-start gap-3">
-        <KettuKasvot koko={40} />
-        <div className="min-w-0 flex-1 pr-6">
-          {/* Nimi ja tervehdys samalla rivillä: kaksi riviä veisi
-              korkeutta ilman että kertoisi enempää. */}
-          <p className="text-[13.5px] leading-relaxed text-ink/75">
-            <button
-              type="button"
-              onClick={onAvaa}
-              className="mr-1.5 font-display text-[14px] font-bold text-ink underline-offset-4 hover:underline"
-            >
-              Kettu
-            </button>
+        <KettuKasvot koko={46} />
+        <div className="min-w-0 flex-1 pr-5">
+          {/* Pelkkä tervehdys, ei erillistä nimeä sen edessä: nimi on
+              lauseessa jo kertaalleen, ja kahdesti sanottuna se lukisi
+              kuin lomakkeen kenttä. Koko kortti on klikattava, joten
+              nimen ei tarvitse olla erikseen painike. */}
+          <button
+            type="button"
+            onClick={onAvaa}
+            className="block w-full text-left text-[13.5px] leading-relaxed text-ink/80"
+          >
             {TERVEHDYS_LYHYT}
-          </p>
+          </button>
 
           <div className="mt-2.5 flex flex-col items-start gap-1.5">
             {KURKISTUS_EHDOTUKSET.map((kysymys) => (
@@ -466,7 +465,10 @@ function Keskustelu({
     <div
       role="dialog"
       aria-label="Kettu, Kettukilpailutuksen avustaja"
-      className="theme-light pointer-events-auto flex max-h-[min(70svh,560px)] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_18px_60px_-16px_rgba(74,26,2,0.45)]"
+      /* Leveys on paneelilla itsellään eikä kääreellä, koska kääre
+         kutistuu napin levyiseksi kurkistus- ja piilotilassa. Mobiilissa
+         paneeli vie ruudun leveyden marginaaleja lukuun ottamatta. */
+      className="theme-light pointer-events-auto flex max-h-[min(70svh,560px)] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_18px_60px_-16px_rgba(74,26,2,0.45)]"
     >
       {/* Otsikkopalkki on ainoa oranssi pinta kuplassa. Keskustelu itse
           on vaalea, koska pitkä teksti oranssilla on raskasta luettavaa
@@ -599,19 +601,14 @@ function Keskustelu({
  */
 function KettuKasvot({ koko }: { koko: number }) {
   return (
-    <span
-      className="relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-cream"
+    <Image
+      src="/kettu-naama.webp"
+      alt=""
+      width={200}
+      height={220}
+      className="shrink-0 object-contain"
       style={{ height: koko, width: koko }}
-    >
-      <Image
-        src="/kettu-naama.webp"
-        alt=""
-        width={160}
-        height={176}
-        className="object-contain"
-        style={{ height: koko - 5, width: koko - 5 }}
-      />
-    </span>
+    />
   );
 }
 
@@ -622,21 +619,19 @@ function KettuNappi({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label="Avaa Ketun chat"
-      className="lift press pointer-events-auto relative grid h-[62px] w-[62px] place-items-center overflow-hidden rounded-full border border-line bg-cream shadow-[0_8px_26px_-8px_rgba(74,26,2,0.5)]"
+      className="lift press pointer-events-auto relative grid h-[56px] w-[56px] place-items-center sm:h-[64px] sm:w-[64px]"
     >
+      {/* Pelkkä kasvokuva, ei ympyrää eikä taustaa (Jessen päätös
+          13.12.2026). Maskotti on 3D-renderöity ja sen oma ääriviiva
+          on tunnistettava; ympyrän sisään leikattuna se muuttuu
+          profiilikuvaksi, joita ruudulla on jo valmiiksi liikaa.
+          Pudotusvarjo erottaa sen taustasta ilman laattaa. */}
       <Image
         src="/kettu-naama.webp"
         alt=""
-        width={200}
-        height={220}
-        className="h-[52px] w-[52px] object-contain"
-      />
-      {/* Tilapiste on KULTAINEN, ei vihreä. Vihreä olisi chattien
-          tavanomainen "paikalla"-väri, mutta se on kolmas väri, ja
-          CLAUDE.md sallii vain kettuoranssin ja kullan. */}
-      <span
-        className="absolute bottom-1 right-1 h-2.5 w-2.5 rounded-full border-2 border-cream bg-gold"
-        aria-hidden
+        width={220}
+        height={242}
+        className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(74,26,2,0.38)]"
       />
     </button>
   );
