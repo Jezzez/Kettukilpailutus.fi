@@ -410,6 +410,31 @@ seuraava askel on Vercelin palomuuri tai erillinen rate limit
 IP-kohtaisesti, koska serverless-funktioiden muisti ei säily
 pyyntöjen välillä eikä muistinvarainen laskuri siksi toimisi.
 
+**Kuplalla on kolme tilaa (Jessen päätös 13.12.2026, esikuva Hehku).**
+
+| Tila | Mitä näkyy | Mistä siihen pääsee |
+|---|---|---|
+| kurkistus | tervehdys, kaksi ehdotusta, hakupalkki | oletus, 1,5 s viiveellä |
+| auki | koko keskustelu | ehdotus, hakupalkki tai nimen klikkaus |
+| piilossa | pyöreä Kettu-nappi | kurkistuksen rasti |
+
+**Kupla on valmiiksi auki, eikä sitä saa muuttaa pelkäksi palloksi.**
+Suljettu pallo vaatii klikin ennen kuin kävijä tietää mitä botti osaa,
+eikä kukaan klikkaa selvittääkseen sen. Hakupalkki on kuplan alla omana
+elementtinään samasta syystä: kirjoittaminen avaa keskustelun, eli
+ensimmäistä viestiä ennen on yksi klikki vähemmän.
+
+Hehkulta on otettu rakenne ja käyttäytyminen, ei väriä, typografiaa
+eikä maskottia. Kopioitu ulkoasu näyttäisi siltä, että sivuston
+alakulmassa on toisen yhtiön tuote, ja CLAUDE.md:n tavoite on oma
+vahva vertailubrändi.
+
+Sulkeminen muistetaan `sessionStorage`issa (`kettu-chat-suljettu`).
+Ilman sitä kupla ponnahtaisi auki joka latauksella myös niille, jotka
+ovat jo sanoneet ei. Esiintuloviive on `ESIIN_MS`, liuku on
+`.kettu-esiin` globals.css:ssä ja se kunnioittaa
+`prefers-reduced-motion`-asetusta.
+
 **Kupla ei ilmesty ennen evästevalintaa** eikä mene `StickyApply`-napin
 päälle mobiilissa. Z-indeksit: evästeikkuna 80, Kettu 70, StickyApply 30.
 Älä nosta Kettua kahdeksaankymmeneen.
