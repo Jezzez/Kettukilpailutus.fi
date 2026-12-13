@@ -183,37 +183,50 @@ export default function ElectricityExperience({
     ja veisi vastauksen pois heti latautuvalta sivulta. Siellä lista
     näkyy suoraan.
 
-    PORTTI ON JESSEN NIMENOMAINEN PÄÄTÖS. ÄLÄ PURA SITÄ.
+    ==================================================================
+    PORTTI ON PURETTU 13.12.2026 JESSEN PÄÄTÖKSELLÄ.
+    ==================================================================
 
-    Tässä oli hetken aikaa prop `resultsVisibleFromStart`, joka päästi
-    tuloslistan HTML:ään heti oletuskulutuksella. Se poistettiin
-    16.8.2026 Jessen päätöksellä: sopimuksia ei näytetä ennen kuin
-    kysely on täytetty, eikä siitä neuvotella. Jos luet tätä ja
-    mietit "voisi näyttää kolme halvinta heti" tai "voisi näyttää
-    listan sumennettuna" — ei voi. Se kysymys on jo kysytty ja
-    vastattu.
+    Tässä luki vuoden 2026 elokuusta asti "PORTTI ON JESSEN NIMENOMAINEN
+    PÄÄTÖS, ÄLÄ PURA SITÄ". Jesse purki sen itse 13.12.2026, ja koska
+    sama päätös on nyt tehty kahteen kertaan eri suuntiin, molemmat
+    perustelut jäävät tähän. Jos tätä käännetään kolmannen kerran,
+    argumentit ovat valmiina eikä niitä tarvitse keksiä uudelleen.
 
-    TIEDOSTETTU HINTA: portti pitää sopimuslistan poissa palvelimen
-    palauttamasta HTML:stä, koska Googlebot ei vastaa kyselyyn.
-    Etusivu ei siis kilpaile hakusanalla "halvin sähkösopimus" sillä
-    sisällöllä, joka portin takana on.
+    MIKSI PORTTI OLI (16.8.2026 - 13.12.2026): kysely tuottaa
+    henkilökohtaisen euroluvun, ja kuusi kysymykseen vastannutta kävijää
+    klikkaa todennäköisemmin kuin kuusi listaa selannutta. Portti oli
+    myös sitoutumisele: lomakkeen täyttänyt on jo investoinut.
 
-    MISTÄ HAKUKONESISÄLTÖ SILLOIN TULEE: muualta sivustolta, ei tästä
-    komponentista.
-      1. Aihesivut `/sahkosopimukset/[topic]` ajavat tämän saman
-         komponentin `withHero={false}`, jolloin `gated` on epätosi ja
-         koko vertailu on HTML:ssä ilman kyselyä. Ne ovat siis se
-         paikka, jossa hakukone näkee sopimukset. ÄLÄ laita niille
-         porttia — silloin sitä sisältöä ei ole enää missään.
-      2. 26 sopimussivua `/sahkosopimukset/sopimus/[slug]` näyttävät
-         yhden sopimuksen hinnat ja ehdot kokonaan ilman kyselyä.
-      3. Etusivun oma näkyvä sisältö on kaikki muu kuin tuloslista:
-         hero, askelosio, läpinäkyvyys, FAQ, aihelinkit.
+    MIKSI PORTTI PURETTIIN: portti piti koko sopimuslistan poissa
+    palvelimen palauttamasta HTML:stä, eli Googlebot ei nähnyt
+    `/sahkosopimukset`-sivulta yhtään sopimusta. Se oli tiedostettu
+    hinta, jota maksettiin neljä kuukautta. Lisäksi kävijä, jonka on
+    täytettävä lomake ennen kuin näkee mitään, on kävijä joka voi
+    poistua näkemättä yhtään hintaa.
 
-    Cloaking ei ole vaihtoehto: sisältöä ei renderöidä robotille ja
-    piiloteta kävijältä. Siitä tulee manuaalinen rangaistus.
+    TIEDOSTETTU HINTA NYT: oletuskulutus on `initialKwh` eli 5 000 kWh,
+    joka ei ole useimman kävijän kulutus. Ensivaikutelman euroluku on
+    siis useimmille väärä siihen asti, kunnes hän koskee laskuriin.
+    Tämä on hyväksytty, ja sitä lievennetään kahdella asialla:
+      1. Laskuri (`fullForm`) on tuloslistan yläpuolella, ja luvut
+         päivittyvät heti kun asumismuoto valitaan. Teksti "Säädä
+         lukuja, tulokset päivittyvät" on siellä juuri tätä varten.
+      2. Jokaisessa kortissa lukee "laskettu kulutuksellasi", joten
+         luku ei esiinny absoluuttisena totuutena.
+
+    MITEN PALAUTAT PORTIN: vaihda alla `false` takaisin arvoon
+    `withHero`. Koko kyselyn koodi (`wizard`, `submitQuiz`,
+    `loadingPanel`, portin takainen osio) on tallella eikä sitä ole
+    poistettu juuri siksi, että tämä päätös on ehtinyt kääntyä kerran.
+
+    Cloaking ei ole vaihtoehto kummassakaan suunnassa: sisältöä ei
+    renderöidä robotille ja piiloteta kävijältä.
   */
-  const gated = withHero;
+  /* `boolean`-tyyppi tarkoituksella, ei literaali `false`: ilman sitä
+     TypeScript kaventaisi kaikki `gated`-haarat kuolleiksi ja portin
+     palauttaminen näyttäisi isommalta muutokselta kuin se on. */
+  const gated: boolean = false;
   const [step, setStep] = useState(1);
   /*
     ASUMISMUODON VALINTA VIE SUORAAN KYSYMYKSEEN 2.
@@ -2890,7 +2903,7 @@ export default function ElectricityExperience({
               laittaa hinnan, palkin ja napin samaan pystylinjaan joka
               rivillä. Vertailu on silloin katseen pudottaminen alaspäin.
             */}
-            <motion.div layout={!reduce} className="mt-4 grid grid-cols-1 gap-2.5 pt-2">
+            <motion.div layout={!reduce} className="mt-4 grid grid-cols-1 gap-3 pt-2">
               <AnimatePresence mode="popLayout">
                 {(naytaKaikki ? naytettavat : naytettavat.slice(0, NAYTA_ALUKSI)).map((plan, i) => {
                   const cost = vertailuhinta(plan);

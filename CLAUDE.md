@@ -137,20 +137,29 @@ Täydet tokenit, apuluokat ja perustelut: `DESIGN.md`.
 
 ## Sähkösivun CRO-logiikka — älä poista näitä
 
-0. **Sopimuksia ei näytetä ennen kuin kysely on täytetty.**
-   `/sahkosopimukset`-sivun tuloslista on portin takana
-   (`gated = withHero`), ja se on Jessen
-   nimenomainen päätös 16.8.2026, ei optimoitava muuttuja. Prop
-   `resultsVisibleFromStart`, joka päästi listan HTML:ään heti, luotiin ja
-   poistettiin samana päivänä. Älä ehdota sitä uudelleen, älä ehdota
-   "kolme halvinta heti" -osittaista porttia äläkä sumennettua listaa.
+0. **Sopimukset näkyvät heti, ilman kyselyä (Jessen päätös 13.12.2026).**
+   `gated` on nyt kiinteästi epätosi `ElectricityExperience`issa, eli
+   tuloslista on sivun HTML:ssä oletuskulutuksella 5 000 kWh. Laskuri on
+   listan yläpuolella ja luvut päivittyvät heti kun kävijä valitsee
+   asumismuodon.
 
-   **Tiedostettu hinta:** portin takana oleva sisältö ei ole sivun
-   HTML:ssä, joten Googlebot ei näe sieltä yhtään sopimusta. Siksi
-   aihesivut `/sahkosopimukset/[topic]` ajavat saman komponentin
-   `withHero={false}`, jolloin vertailu on niillä ilman porttia. **Niille
-   ei saa lisätä porttia:** ne ja 24 sopimussivua ovat ainoa paikka, jossa
-   hakukone näkee sopimusdatan.
+   **Tämä kumoaa 16.8.2026 tehdyn päätöksen**, jonka mukaan sopimuksia ei
+   näytetä ennen kyselyä. Älä palauta porttia ilman Jessen pyyntöä, mutta
+   älä myöskään oleta että se on lopullisesti poissa: päätös on kääntynyt
+   kerran. Kyselyn koodi (`wizard`, `submitQuiz`, latausnäkymä) on jätetty
+   paikalleen juuri siksi, ja portin palauttaminen on yhden rivin muutos.
+   Molempien suuntien perustelut ovat `gated`-vakion kommentissa.
+
+   **Tiedostettu hinta:** 5 000 kWh ei ole useimman kävijän kulutus, joten
+   ensivaikutelman euroluku on useimmille väärä kunnes hän koskee
+   laskuriin. Siksi jokaisessa kortissa lukee "laskettu kulutuksellasi"
+   eikä lukua esitetä absoluuttisena.
+
+   **Mitä tämä korjasi:** portin takana oleva sisältö ei ollut sivun
+   HTML:ssä, joten Googlebot ei nähnyt `/sahkosopimukset`-sivulta yhtään
+   sopimusta. Nyt näkee. Aihesivut `/sahkosopimukset/[topic]` ja 25
+   sopimussivua ovat yhä omat hakukonesisältönsä, eikä niille saa lisätä
+   porttia.
 
    Cloaking — sisällön renderöinti robotille ja piilottaminen kävijältä —
    ei ole vaihtoehto missään muodossa.
