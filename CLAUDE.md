@@ -268,7 +268,7 @@ maksavat yhtiöt, on mainos.
 ## Hintojen tarkistus — toimintaohje
 
 Jesse pyytää tämän säännöllisesti ("tarkista sähkösopimusten hinnat ja
-korjaa ne, linkkien kautta"). Tehty 27.9., 10.10. ja 25.10.2026. Alla se,
+korjaa ne, linkkien kautta"). Tehty 27.9., 10.10., 25.10. ja 13.12.2026. Alla se,
 mitä niistä opittiin, jotta samaa ei tarvitse päätellä uudelleen.
 
 **Lähde on aina sopimuksen oma `sourceUrl`, ei mikään muu.** Ei Googlea,
@@ -279,16 +279,34 @@ Jos luku ei löydy omasta linkistä, riviä ei päivitetä vaan asia raportoidaa
 
 | Kohde | Ongelma | Ratkaisu |
 |---|---|---|
-| Vattenfall (molemmat) | hintakentät tyhjiä HTML:ssä | selain, odota ~5 s |
-| Nordic Green | "Product selector … enable JavaScript" | selain, odota ~7 s |
+| Vattenfall (molemmat) | hintakentät tyhjiä HTML:ssä | selain, odota ~6 s |
+| Nordic Green | "Product selector … enable JavaScript" | selain, odota ~8 s |
 | Cheap Pörssisähkö (tilauslomake) | runko tyhjä | selain |
 | Sähkötytöt Kiinteä | vain aktiivinen välilehti näkyy | selain, klikkaa **24 kk** |
 | Turku Louna Lähi | oletusnäkymä on 24 kk | selain, klikkaa **6 kk** |
+| Fortum (molemmat) | vain "Haetaan hintaa" | selain, odota ~8 s |
 
-**Fortum on ansa.** Tuotekortissa lukee "Haetaan hintaa", mutta oikeat luvut
-ovat `web_fetch`in palauttaman sivun LOPUSSA, korttien järjestyksessä:
-Tarkka, Duo 24 kk, **Takuu 24 kk**, Duo 12 kk. Älä lue ensimmäistä lukua
-Takuun hinnaksi. Varmista kahdelta Fortumin sivulta, jos luku muuttuu.
+**Fortum vaihtui 13.12.2026.** Aiemmin oikeat luvut tulivat `web_fetch`in
+palauttaman sivun LOPPUUN korttien järjestyksessä. Se lohko on poistunut,
+eikä hintoja saa enää ilman selainta. Jos lohko joskus palaa, järjestys oli
+Tarkka, Duo 24 kk, **Takuu 24 kk**, Duo 12 kk, eikä ensimmäinen luku ole
+Takuun hinta.
+
+**Aalto: listaussivu ei riitä pörssisopimukseen.** `/sahkosopimukset/maaraaikaiset/`
+ja etusivu näyttävät vain aloitushinnan 0,28 c/kWh. Hintaportaat (0,68 c/kWh
+30.4.2027 asti, sitten 1,99) ovat vain tuotesivulla
+`/sahkosopimukset/porssisahko/`. Sama koskee Sähkötyttöjä, joka on samaa
+konsernia ja jolla on identtinen hinnoittelu.
+
+**Tuotenimet vaihtuvat.** 13.12.2026 mennessä: Vattenfall "Ilmasto Mix 24 kk"
+→ "Hintavarma 24 kk", Aalto "Luotsi Pörssisähkö" → "Aalto Pörssisähkö", Hehku
+"Kiinteä 12–24 kk" → "Kiinteä 12–36 kk". Tarkista `name`-kenttä samalla kun
+tarkistat hinnan; väärä tuotenimi on sama uskottavuusongelma kuin väärä luku.
+
+**Kestojen hintajärjestys ei ole luonnonlaki.** Aallolla ja Sähkötytöillä
+9 kuukauden kausi on 13.12.2026 halvempi kuin 24 kuukauden. Teksteissä luki
+"hinta laskee mitä pidemmälle sitoudut", mikä oli muuttunut vääräksi. Älä
+kirjoita sellaista väitettä uudelleen, vaan luettele hinnat.
 
 **Turku Energian sivulla on evästebanneri välilehtien päällä.** Se poistetaan
 DOMista hyväksymättä mitään; "Salli kaikki" ei ole vaihtoehto. Synteettinen
@@ -369,22 +387,20 @@ Se on ainoa varmistettu kuollut komponentti: `GuideRail`, `ClosingBelt` ja
 grep -rln KomponentinNimi --include=*.tsx --include=*.ts app components lib
 ```
 
-**Helenin perusmaksualennuksen kestoa ei tiedetä.** Helen ilmoittaa
-"perusmaksut -70 %, vain 1,79 €/kk (norm. 5,99 €/kk)" kertomatta, kuinka
-pitkään. Saman sivun pörssisopimuksessa kesto kerrotaan, joten puute ei ole
-muotoseikka. Kirjattu `campaign.months = 24` eli koko sopimuskaudeksi, koska
-se on sivun suora lukutapa, ja `features`-rivillä sanotaan ettei kestoa
-kerrota. **Jos Helenin tilausputki näyttää lyhyemmän jakson, tämä on
-korjattava.** Helen ei ole kumppani, joten pelissä on vain vertailun
-uskottavuus, ei palkkio.
+**Helenin perusmaksualennus: ratkennut 13.12.2026.** Helen ilmoitti lokakuussa
+"perusmaksut -70 %, vain 1,79 €/kk" kertomatta kestoa, ja `campaign` jouduttiin
+jättämään pois. 13.12.2026 Helen kertoo keston taas ("perusmaksut 0 €
+ensimmäisen 6 kk ajan"), joten `campaign` on kirjattu takaisin. Jos kesto
+katoaa uudestaan, sama sääntö pätee: kestotonta alennusta ei lasketa hintaan,
+vaan se kerrotaan teksteissä.
 
-**Kaksi ympäristöväitettä ilman lähdettä.** `aalto-luotsi` sanoo
-"Fossiilivapaa sähkö", mutta Aallon tuotekortilta on poistunut
-fossiilivapaa-merkintä ja tilauslinkki vaihtui
-`fossiilivapaa_porssisahko` → `porssisahko`. `sahkotytot-kiintea-24-kk`
-sanoo "Hiilinegatiivisesti tuotettu sähkö", eikä Sähkötyttöjen Kiinteä-sivu
-puhu alkuperästä mitään. Ympäristöväite on KSL 2 luvun alla samalla tavalla
-kuin hintaväite: **joko lähde tai pois.** Odottaa Jessen päätöstä.
+**Kaksi ympäristöväitettä ilman lähdettä: hoidettu 13.12.2026.** `aalto-luotsi`
+sanoi "Fossiilivapaa sähkö" ja `sahkotytot-kiintea-24-kk` sekä
+`sahkotytot-porssi` sanoivat "Hiilinegatiivisesti tuotettu sähkö". Kummankaan
+yhtiön sivulla ei ole väitteelle katetta, joten rivit poistettiin samalla kun
+tekstit kirjoitettiin uusiksi hintamuutoksen takia. Jos Jesse löytää lähteen,
+ne voi palauttaa. Sääntö on ennallaan: ympäristöväite on KSL 2 luvun alla
+samalla tavalla kuin hintaväite, eli joko lähde tai pois.
 
 **`data/posts.json`:ssä on vanhoja sähkölukuja**, ja osa niistä on nyt
 ristiriidassa korjatun vertailun kanssa. Noin 15 kohtaa. Kiireellisin:

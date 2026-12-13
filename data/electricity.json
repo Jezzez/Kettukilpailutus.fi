@@ -3,7 +3,7 @@
   "spotAverageBasis": "vuoden 2025 toteutunut keskihinta",
   "spotAverageVat": "alv 25,5 % mukana",
   "spotAverageSource": "https://sahkotanaan.fi/porssisahkon-keskihinta-2025/",
-  "priceDate": "2026-10-25",
+  "priceDate": "2026-12-13",
   "isExampleData": false,
   "plans": [
     {
@@ -21,7 +21,7 @@
       "reviews": null,
       "affiliateUrl": "https://ion.fortum.com/t/t?a=2025963582&as=2098832052&t=2&tk=1",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.fortum.com/fi/sahkoa/sahkoa-kotiin/kampanja/affiliate-fortum-sahkosopimukset",
       "gradient": [
         "#1F1A16",
@@ -69,7 +69,7 @@
       "name": "Takuu 24 kk",
       "type": "fixed",
       "basicFee": 5.99,
-      "energyPrice": 10.59,
+      "energyPrice": 10.49,
       "spotMargin": null,
       "green": false,
       "fixedTermMonths": 24,
@@ -77,7 +77,7 @@
       "reviews": null,
       "affiliateUrl": "https://ion.fortum.com/t/t?a=1874973852&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fwww.fortum.fi%2Ffi%2Fsahkoa%2Fsahkoa-kotiin%2Ffortum-takuu",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.fortum.fi/fi/sahkoa/sahkoa-kotiin/fortum-takuu",
       "gradient": [
         "#2A231E",
@@ -85,7 +85,7 @@
       ],
       "features": [
         "100 % kiinteä hinta koko kahden vuoden ajan",
-        "10,59 c/kWh, ei kulutusvaikutusta eikä pörssiosuutta",
+        "10,49 c/kWh, ei kulutusvaikutusta eikä pörssiosuutta",
         "Perusmaksu 5,99 €/kk",
         "Sähkön alkuperä varmennettu alkuperätakuilla"
       ],
@@ -120,7 +120,7 @@
       "name": "Kiinteä 24 kk",
       "type": "fixed",
       "basicFee": 5.9,
-      "energyPrice": 10.39,
+      "energyPrice": 9.99,
       "spotMargin": null,
       "green": false,
       "fixedTermMonths": 24,
@@ -128,20 +128,21 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt253.net/t/t?a=1867103627&as=2098832052&t=2&tk=1",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://oomi.fi/sahko/sahkotarjoukset/",
       "gradient": [
         "#33291F",
         "#5C4A38"
       ],
       "features": [
-        "Kiinteä 10,39 c/kWh koko 24 kuukauden ajan",
-        "Perusmaksu 0 € kuusi ensimmäistä kuukautta, sen jälkeen 5,90 €/kk",
+        "Kiinteä 9,99 c/kWh koko 24 kuukauden ajan",
+        "Perusmaksu 0 € neljä ensimmäistä kuukautta, sen jälkeen 5,90 €/kk",
         "Hinta ei muutu markkinatilanteen mukana"
       ],
-      "summary": "Oomin kahden vuoden kiinteä sopimus. Energian hinta on 10,39 c/kWh. Kuusi ensimmäistä kuukautta menee ilman perusmaksua, sen jälkeen perusmaksu on 5,90 €/kk.",
+      "summary": "Oomin kahden vuoden kiinteä sopimus. Energian hinta on 9,99 c/kWh. Neljä ensimmäistä kuukautta menee ilman perusmaksua, sen jälkeen perusmaksu on 5,90 €/kk.",
       "pros": [
-        "Kuusi kuukautta ilman perusmaksua",
+        "Vertailun edullisimpia kiinteitä energiahintoja",
+        "Neljä kuukautta ilman perusmaksua",
         "Hinta lukossa kaksi vuotta"
       ],
       "cons": [
@@ -149,7 +150,7 @@
         "Perusmaksu 5,90 €/kk etujakson jälkeen on vertailun korkeampaa päätä",
         "Kiinteä hinta häviää pörssille, jos pörssihinta pysyy matalana"
       ],
-      "bestFor": "Valitse tämä, jos haluat kiinteän hinnan kahdeksi vuodeksi ja arvostat pitkää perusmaksutonta alkua.",
+      "bestFor": "Valitse tämä, jos haluat kiinteän hinnan kahdeksi vuodeksi edullisella energiahinnalla.",
       "faq": [
         [
           "Mitä kiinteä hinta tarkoittaa?",
@@ -162,8 +163,8 @@
       ],
       "logo": "/logot/oomi.png",
       "campaign": {
-        "label": "Perusmaksu 0 € · 6 kk",
-        "months": 6,
+        "label": "Perusmaksu 0 € · 4 kk",
+        "months": 4,
         "basicFee": 0
       }
     },
@@ -182,7 +183,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt267.com/t/t?a=2027550605&as=2098832052&t=2&tk=1",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.vattenfall.fi/kampanjat/sahkoa-kotiin/",
       "gradient": [
         "#3E3227",
@@ -226,10 +227,10 @@
       "id": "vattenfall-ilmasto-mix",
       "slug": "vattenfall-ilmasto-mix",
       "provider": "Vattenfall",
-      "name": "Ilmasto Mix 24 kk",
+      "name": "Hintavarma 24 kk",
       "type": "fixed",
       "basicFee": 5.95,
-      "energyPrice": 10.59,
+      "energyPrice": 10.84,
       "spotMargin": null,
       "green": false,
       "fixedTermMonths": 24,
@@ -237,19 +238,19 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt267.com/t/t?a=1884560810&as=2098832052&t=2&tk=1",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.vattenfall.fi/kampanjat/sahkoa-kotiin/",
       "gradient": [
         "#4A3C2E",
         "#7C6552"
       ],
       "features": [
-        "Kiinteä 10,59 snt/kWh 24 kuukauden kaudella",
+        "Kiinteä 10,84 snt/kWh 24 kuukauden kaudella",
         "Perusmaksu 5,95 €/kk, ensimmäiset kolme kuukautta 0 €",
         "Sähkö vesi-, tuuli- ja ydinvoimasta, fossiilivapaa",
-        "Vattenfall myy myös 6 ja 12 kuukauden kausia, joiden hinta ei näy kampanjasivulla"
+        "Lyhyemmät kaudet: 12 kk 11,89 snt/kWh, 6 kk 12,75 snt/kWh"
       ],
-      "summary": "Vattenfallin kiinteä fossiilivapaa sopimus. Vertailun luku on 24 kuukauden kauden hinta 10,59 snt/kWh, ja perusmaksu on 5,95 €/kk, kolme ensimmäistä kuukautta 0 €. Vattenfall myy myös 6 ja 12 kuukauden kausia, mutta niiden hintaa ei näy tällä kampanjasivulla, joten niitä ei vertailla tässä.",
+      "summary": "Vattenfallin kiinteä fossiilivapaa sopimus, nimeltään Hintavarma 24 kk. Energian hinta on 10,84 snt/kWh ja perusmaksu 5,95 €/kk, kolme ensimmäistä kuukautta 0 €. Vattenfall myy samalla sivulla myös 6 kuukauden kauden hintaan 12,75 snt/kWh ja 12 kuukauden kauden hintaan 11,89 snt/kWh.",
       "pros": [
         "Fossiilivapaa tuotanto ilman lisämaksua",
         "Kolmen kuukauden perusmaksuetu",
@@ -257,7 +258,7 @@
       ],
       "cons": [
         "Perusmaksu 5,95 €/kk on vertailun korkeimpia ja syö osan edusta",
-        "Lyhyempien kausien hintoja ei näy kampanjasivulla",
+        "Lyhyemmät kaudet ovat selvästi kalliimpia",
         "Kahden vuoden sitoutuminen"
       ],
       "bestFor": "Valitse tämä, jos haluat sekä kiinteän hinnan että päästöttömästi tuotetun sähkön kahdeksi vuodeksi.",
@@ -282,7 +283,7 @@
       "id": "aalto-luotsi",
       "slug": "aalto-energia-luotsi-porssisahko",
       "provider": "Aalto Energia",
-      "name": "Luotsi Pörssisähkö",
+      "name": "Aalto Pörssisähkö",
       "type": "spot",
       "basicFee": 5.95,
       "energyPrice": null,
@@ -293,30 +294,32 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=1875124667&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fsopimus.aaltoenergia.com%2Ffossiilivapaa_porssisahko",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://aaltoenergia.com/",
       "gradient": [
         "#1F1A16",
         "#3A322B"
       ],
       "features": [
-        "Neljä kuukautta marginaalilla 0,34 c/kWh ja ilman perusmaksua",
-        "Sen jälkeen 0,54 c/kWh 31.3.2027 asti, sitten 1,99 c/kWh",
-        "Fossiilivapaa sähkö"
+        "Kolme kuukautta marginaalilla 0,28 c/kWh ja ilman perusmaksua",
+        "Sen jälkeen 0,68 c/kWh 30.4.2027 asti, sitten 1,99 c/kWh",
+        "Perusmaksu 5,95 €/kk tarjousjakson jälkeen",
+        "Toistaiseksi voimassa oleva, ei määräaikaa"
       ],
-      "summary": "Aallon aloitustarjous on vertailun aggressiivisin: neljä kuukautta 0,34 c/kWh ilman perusmaksua. Sen jälkeen marginaali nousee portaittain 1,99 senttiin, joka on vertailun korkein.",
+      "summary": "Aallon aloitustarjous on vertailun aggressiivisimpia: kolme kuukautta marginaalilla 0,28 c/kWh ilman perusmaksua. Sen jälkeen marginaali on 0,68 c/kWh 30.4.2027 asti ja lopulta 1,99 c/kWh, joka on vertailun korkein.",
       "pros": [
         "Alkukuukaudet ovat selvästi vertailun halvimmat",
-        "Ei perusmaksua neljään kuukauteen",
-        "Fossiilivapaa sähkö",
-        "Ei määräaikaa — voit vaihtaa kun tarjous loppuu"
+        "Ei perusmaksua kolmeen kuukauteen",
+        "Väliporras 0,68 c/kWh jatkuu 30.4.2027 asti",
+        "Ei määräaikaa, voit vaihtaa kun tarjous loppuu"
       ],
       "cons": [
         "Normaali marginaali 1,99 c/kWh on vertailun korkein",
-        "Vaatii että muistat kilpailuttaa uudelleen tarjouksen jälkeen",
+        "Vaatii että muistat kilpailuttaa uudelleen keväällä 2027",
+        "Kolmiportainen hinta on vaikea vertailla muihin sopimuksiin",
         "Vain uusille asiakkaille"
       ],
-      "bestFor": "Valitse tämä, jos aiot oikeasti kilpailuttaa uudelleen tarjousjakson päätyttyä. Jos et, jokin muu pörssisopimus tulee vuodessa halvemmaksi.",
+      "bestFor": "Valitse tämä, jos aiot oikeasti kilpailuttaa uudelleen viimeistään keväällä 2027. Jos et, jokin muu pörssisopimus tulee pitkässä juoksussa halvemmaksi.",
       "faq": [
         [
           "Mitä marginaali tarkoittaa?",
@@ -328,10 +331,10 @@
         ]
       ],
       "campaign": {
-        "label": "0,34 c/kWh · 4 kk",
-        "months": 4,
+        "label": "0,28 c/kWh · 3 kk",
+        "months": 3,
         "basicFee": 0,
-        "spotMargin": 0.34
+        "spotMargin": 0.28
       },
       "logo": "/logot/aalto-energia.png"
     },
@@ -342,7 +345,7 @@
       "name": "Ankkuri Kiinteä 6–24 kk",
       "type": "fixed",
       "basicFee": 5.95,
-      "energyPrice": 10.89,
+      "energyPrice": 10.49,
       "spotMargin": null,
       "green": false,
       "fixedTermMonths": 24,
@@ -350,7 +353,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=1875124667&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fsopimus.aaltoenergia.com%2Fankkuri24",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://aaltoenergia.com/sahkosopimukset/maaraaikaiset/",
       "kwhLimit": 10000,
       "gradient": [
@@ -358,23 +361,23 @@
         "#4E4238"
       ],
       "features": [
-        "Neljä kestoa: 24 kk 10,89 c/kWh, 12 kk 11,59, 9 kk 12,49, 6 kk 13,99",
+        "Neljä kestoa: 9 kk 10,09 c/kWh, 24 kk 10,49, 12 kk 11,19, 6 kk 12,49",
         "Perusmaksu 5,95 €/kk kaikissa kestoissa",
         "24 kuukauden sopimuksessa perusmaksu 0 € kolme kuukautta, muissa yksi",
         "Vain alle 10 000 kWh vuodessa kuluttaviin kohteisiin"
       ],
-      "summary": "Aallon kiinteä sopimus neljällä kestolla. Hinta laskee mitä pidemmälle sitoudut: kaksi vuotta maksaa 10,89 c/kWh ja puoli vuotta 13,99 c/kWh. Vertailun euromäärä ja tilauslinkki koskevat edullisinta 24 kuukauden kautta; muut kestot löytyvät Aallon omilta sivuilta.",
+      "summary": "Aallon kiinteä sopimus neljällä kestolla. Hinnat eivät seuraa sopimuksen pituutta: halvin on 9 kuukauden kausi 10,09 c/kWh, sitten 24 kuukautta 10,49 c/kWh, 12 kuukautta 11,19 c/kWh ja kallein on 6 kuukautta 12,49 c/kWh. Vertailun euromäärä ja tilauslinkki koskevat 24 kuukauden kautta, koska se on pisin kausi; muut kestot löytyvät Aallon omilta sivuilta.",
       "pros": [
         "Poikkeuksellisen laaja valikoima kestoja, 6, 9, 12 tai 24 kuukautta",
         "Kolmen kuukauden perusmaksuetu kahden vuoden sopimuksessa",
-        "Fossiilivapaa sähkö ilman lisämaksua"
+        "9 kuukauden kausi on tällä hetkellä energiahinnaltaan halvin"
       ],
       "cons": [
         "Perusmaksu 5,95 €/kk on vertailun korkeampaa päätä",
-        "Lyhyet kaudet ovat huomattavasti kalliimpia",
+        "6 ja 12 kuukauden kaudet ovat selvästi kalliimpia kuin 9 ja 24 kuukauden",
         "Ei sovi omakotitaloon eikä sähkölämmitteiseen taloon: raja on 10 000 kWh vuodessa"
       ],
-      "bestFor": "Valitse tämä, jos haluat hinnan lukkoon mutta et koko kahdeksi vuodeksi — Aalto on ainoa kumppani, jolta saa myös 6 tai 9 kuukauden kiinteän sopimuksen.",
+      "bestFor": "Valitse tämä, jos haluat hinnan lukkoon. Tarkista Aallon sivulta myös 9 kuukauden kausi: se on juuri nyt energiahinnaltaan halvempi kuin kahden vuoden kausi.",
       "faq": [
         [
           "Mitä kiinteä hinta tarkoittaa?",
@@ -457,7 +460,7 @@
       "provider": "Hehku Energia",
       "name": "Pörssi",
       "type": "spot",
-      "basicFee": 4.9,
+      "basicFee": 5.9,
       "energyPrice": null,
       "spotMargin": 0.99,
       "green": false,
@@ -466,27 +469,28 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=2034103803&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fhehkuenergia.fi%2Ftilauslomake%2F%3Fp%3Dporssi",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://hehkuenergia.fi/sahkosopimukset/",
       "gradient": [
         "#2A231E",
         "#4A3C33"
       ],
       "features": [
-        "Pörssihinta + 0,29 c/kWh neljä ensimmäistä kuukautta, sen jälkeen 0,99 c/kWh",
-        "Perusmaksu 0 € neljä ensimmäistä kuukautta, sen jälkeen 4,90 €/kk",
+        "Pörssihinta + 0,26 c/kWh neljä ensimmäistä kuukautta, sen jälkeen 0,99 c/kWh",
+        "Perusmaksu 0 € neljä ensimmäistä kuukautta, sen jälkeen 5,90 €/kk",
         "Hinnoittelu pörssin varttituntihinnan mukaan",
-        "Enintään 50 000 kWh vuodessa, sen ylittävältä osalta 1,49 c/kWh"
+        "Uusille asiakkaille, enintään 50 000 kWh vuodessa"
       ],
-      "summary": "Neljän kuukauden tarjousjakso on vertailun edullisimpia: marginaali 0,29 c/kWh ilman perusmaksua. Sen jälkeen marginaali nousee 0,99 senttiin ja perusmaksu 4,90 euroon, eli tarjousjakson jälkeen tämä on vertailun kalliimpaa päätä.",
+      "summary": "Neljän kuukauden tarjousjakso on vertailun edullisimpia: marginaali 0,26 c/kWh ilman perusmaksua. Sen jälkeen marginaali nousee 0,99 senttiin ja perusmaksu 5,90 euroon, eli tarjousjakson jälkeen tämä on vertailun kalliimpaa päätä.",
       "pros": [
-        "Tarjousjakson marginaali 0,29 c/kWh on vertailun pienimpiä",
+        "Tarjousjakson marginaali 0,26 c/kWh on vertailun pienimpiä",
         "Neljä ensimmäistä kuukautta ilman perusmaksua",
-        "Ei määräaikaa — voit vaihtaa heti kun tarjousjakso päättyy",
+        "Ei määräaikaa, voit vaihtaa heti kun tarjousjakso päättyy",
         "Hinnoittelu seuraa pörssin varttituntihintaa"
       ],
       "cons": [
         "Tarjousjakson jälkeen marginaali nousee 0,99 senttiin, mikä on vertailun korkeimpia",
+        "Perusmaksu nousee tarjousjakson jälkeen 5,90 euroon",
         "Kulutusraja 50 000 kWh vuodessa",
         "Pienempi ja vähemmän tunnettu yhtiö kuin Fortum tai Vattenfall"
       ],
@@ -502,10 +506,10 @@
         ]
       ],
       "campaign": {
-        "label": "0,29 c/kWh · 4 kk",
+        "label": "0,26 c/kWh · 4 kk",
         "months": 4,
         "basicFee": 0,
-        "spotMargin": 0.29
+        "spotMargin": 0.26
       },
       "region": "Helsinki",
       "logo": "/logot/hehku-energia.png"
@@ -514,10 +518,10 @@
       "id": "hehku-kiintea",
       "slug": "hehku-kiintea",
       "provider": "Hehku Energia",
-      "name": "Kiinteä 12–24 kk",
+      "name": "Kiinteä 12–36 kk",
       "type": "fixed",
       "basicFee": 4.9,
-      "energyPrice": 10.59,
+      "energyPrice": 10.35,
       "spotMargin": null,
       "green": false,
       "fixedTermMonths": 24,
@@ -525,30 +529,30 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=2034099617&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fhehkuenergia.fi%2Ftilauslomake%2F%3Fp%3D24kk",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://hehkuenergia.fi/sahkosopimukset/maaraaikainen/",
       "gradient": [
         "#33291F",
         "#5C4A38"
       ],
       "features": [
-        "Kaksi kestoa: 24 kk 10,59 snt/kWh ja 12 kk 11,59 snt/kWh",
+        "Kolme kestoa: 24 kk 10,35 snt/kWh, 12 kk 11,35 ja 36 kk 10,29",
         "Perusmaksu 0 € kuusi ensimmäistä kuukautta, sitten 4,90 €/kk",
-        "12 kuukauden kaudessa perusmaksuetu on neljä kuukautta",
+        "36 kuukauden kaudessa perusmaksu on 5,90 €/kk ja etu kestää 12 kuukautta",
         "Vertailun luku perustuu 24 kuukauden kauteen"
       ],
-      "summary": "Hehkun kiinteä sopimus kahdella kestolla. Kahden vuoden kausi on 10,59 snt/kWh ja vuoden kausi 11,59 snt/kWh. Perusmaksu on 4,90 €/kk, ja kahden vuoden kaudessa kuusi ensimmäistä kuukautta on perusmaksuttomia. Vertailun euromäärä ja tilauslinkki koskevat 24 kuukauden kautta.",
+      "summary": "Hehkun kiinteä sopimus kolmella kestolla. Kahden vuoden kausi on 10,35 snt/kWh ja perusmaksu 4,90 €/kk, kuusi ensimmäistä kuukautta 0 €. Vuoden kausi on 11,35 snt/kWh ja kolmen vuoden kausi 10,29 snt/kWh. Vertailun euromäärä ja tilauslinkki koskevat 24 kuukauden kautta.",
       "pros": [
         "Matala perusmaksu 4,90 €/kk ja kuusi kuukautta ilman sitä",
-        "Hinta lukossa kaksi vuotta",
-        "Voit valita kestoksi 12 tai 24 kuukautta"
+        "Vertailun edullisimpia kiinteitä energiahintoja",
+        "Voit valita kestoksi 12, 24 tai 36 kuukautta"
       ],
       "cons": [
         "Kahden vuoden sitoutuminen",
         "12 kuukauden kausi on 1,00 snt/kWh kalliimpi kilowattitunnilta",
         "Kiinteä hinta häviää pörssille, jos pörssihinta pysyy matalana"
       ],
-      "bestFor": "Valitse tämä, jos haluat hinnan lukkoon edullisesti kahdeksi vuodeksi. Vuoden kausi maksaa saman yhtiön sisällä selvästi enemmän.",
+      "bestFor": "Valitse tämä, jos haluat hinnan lukkoon edullisesti. Kolmen vuoden kausi on energiahinnaltaan hieman halvempi mutta perusmaksultaan kalliimpi.",
       "faq": [
         [
           "Mitä kiinteä hinta tarkoittaa?",
@@ -581,7 +585,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=1893918387&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fhehkuenergia.fi%2Ftilauslomake%2F%3Fp%3Dhiilivapaa-24kk",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://hehkuenergia.fi/sahkosopimukset/hiilivapaa/",
       "gradient": [
         "#3E3227",
@@ -638,7 +642,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=1893918387&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fhehkuenergia.fi%2Ftilauslomake%2F%3Fp%3Dhiilivapaa-porssi",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://hehkuenergia.fi/sahkosopimukset/hiilivapaa/",
       "gradient": [
         "#2E2B22",
@@ -694,7 +698,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=1893918387&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fhehkuenergia.fi%2Ftilauslomake%2F%3Fp%3Djatkuva",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://hehkuenergia.fi/sahkosopimukset/jatkuva/",
       "gradient": [
         "#4A3C2E",
@@ -750,30 +754,31 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=1138376807&as=2098832052&t=2&tk=1",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.nordicgreen.fi/adtraction/",
       "gradient": [
         "#564636",
         "#8B735E"
       ],
       "features": [
-        "Ensimmäiset 10 kuukautta pörssihinta + 0,48 c/kWh ja kuukausimaksu 2,99 €/kk",
+        "Ensimmäiset 6 kuukautta pörssihinta + 0,34 c/kWh ilman kuukausimaksua",
         "Sen jälkeen 0,68 c/kWh ja kuukausimaksu 5,98 €/kk",
         "100 % ilmastoystävällistä sähköä",
         "Irtisanomisaika vain 14 vuorokautta"
       ],
-      "summary": "Toistaiseksi voimassa oleva pörssisopimus. Kymmenen ensimmäistä kuukautta marginaali on 0,48 c/kWh ja kuukausimaksu 2,99 €/kk, minkä jälkeen marginaali on 0,68 c/kWh ja kuukausimaksu 5,98 €/kk.",
+      "summary": "Toistaiseksi voimassa oleva pörssisopimus. Kuusi ensimmäistä kuukautta marginaali on 0,34 c/kWh ja kuukausimaksua ei peritä lainkaan, minkä jälkeen marginaali on 0,68 c/kWh ja kuukausimaksu 5,98 €/kk.",
       "pros": [
-        "Halpa aloitusjakso: kymmenen kuukautta puolella kuukausimaksulla",
+        "Puoli vuotta ilman kuukausimaksua",
+        "Tarjousjakson marginaali 0,34 c/kWh on vertailun pienimpiä",
         "Lyhyt 14 vuorokauden irtisanomisaika",
         "Ei määräaikaa"
       ],
       "cons": [
-        "Marginaali nousee 0,48 sentistä 0,68 senttiin tarjousjakson jälkeen",
+        "Marginaali nousee 0,34 sentistä 0,68 senttiin puolen vuoden jälkeen",
         "Kuukausimaksu 5,98 €/kk edun jälkeen on vertailun korkeimpia",
         "Pörssisähkön lasku vaihtelee kuukausittain, myös ylöspäin"
       ],
-      "bestFor": "Valitse tämä, jos haluat pörssisopimuksen, jonka marginaali pysyy samana, ja hyödyt siitä että kuukausimaksu on nollassa yli puoli vuotta.",
+      "bestFor": "Valitse tämä, jos haluat puoli vuotta hyvin halpaa pörssisähköä ja muistat tarkistaa hinnan uudelleen kesällä.",
       "faq": [
         [
           "Mitä marginaali tarkoittaa?",
@@ -785,10 +790,10 @@
         ]
       ],
       "campaign": {
-        "label": "0,48 c/kWh · 10 kk",
-        "months": 10,
-        "basicFee": 2.99,
-        "spotMargin": 0.48
+        "label": "0,34 c/kWh · 6 kk",
+        "months": 6,
+        "basicFee": 0,
+        "spotMargin": 0.34
       },
       "logo": "/logot/nordic-green-energy.png"
     },
@@ -807,7 +812,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=1914907838&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fwww.cheapenergy.fi%2Ftilauslomake%2F%3Fp%3Dporssisahko",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.cheapenergy.fi/tilauslomake/?p=porssisahko",
       "gradient": [
         "#1F1A16",
@@ -859,7 +864,7 @@
       "name": "Määräaikainen 24–36 kk",
       "type": "fixed",
       "basicFee": 4.45,
-      "energyPrice": 10.18,
+      "energyPrice": 10.38,
       "spotMargin": null,
       "green": false,
       "fixedTermMonths": 24,
@@ -867,19 +872,19 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt246.net/t/t?a=1914907838&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fwww.cheapenergy.fi%2Ftilauslomake%2F%3Fp%3Dmaaraaikainen-24kk",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.cheapenergy.fi/sahkosopimus/maaraaikainen/",
       "gradient": [
         "#2A231E",
         "#4A3C33"
       ],
       "features": [
-        "Kaksi kestoa: 24 kk 10,18 snt/kWh ja 36 kk 9,99 snt/kWh",
+        "Kaksi kestoa: 24 kk 10,38 snt/kWh ja 36 kk 10,19 snt/kWh",
         "Perusmaksu 24 kk 4,45 €/kk, 36 kk 4,65 €/kk",
         "24 kuukauden kaudessa perusmaksu 0 € neljä ensimmäistä kuukautta, 36 kuukauden kaudessa kolme",
         "Hintatakuu 14 vuorokautta kummassakin kestossa"
       ],
-      "summary": "Cheap Energyn kiinteä sopimus kahdella kestolla. Kahden vuoden kausi on 10,18 snt/kWh ja perusmaksu 4,45 €/kk, neljä ensimmäistä kuukautta 0 €. Kolmen vuoden kausi on 9,99 snt/kWh ja 4,65 €/kk, kolme ensimmäistä kuukautta 0 €. Kolmen vuoden kausi on siis energiahinnaltaan halvempi mutta perusmaksultaan kalliimpi. Vertailun euromäärä ja tilauslinkki koskevat 24 kuukauden kautta.",
+      "summary": "Cheap Energyn kiinteä sopimus kahdella kestolla. Kahden vuoden kausi on 10,38 snt/kWh ja perusmaksu 4,45 €/kk, neljä ensimmäistä kuukautta 0 €. Kolmen vuoden kausi on 10,19 snt/kWh ja 4,65 €/kk, kolme ensimmäistä kuukautta 0 €. Kolmen vuoden kausi on siis energiahinnaltaan halvempi mutta perusmaksultaan kalliimpi. Vertailun euromäärä ja tilauslinkki koskevat 24 kuukauden kautta.",
       "pros": [
         "Matala perusmaksu 4,45 €/kk",
         "Neljän kuukauden perusmaksuetu, arvoltaan 17,80 €",
@@ -923,7 +928,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt212.net/t/t?a=1902900993&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fteesopimus.vihreaenergia.fi%2Fproduct%2F808",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://vihreaenergia.fi/sahkosopimukset/hintalukko/",
       "gradient": [
         "#33291F",
@@ -975,26 +980,26 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt212.net/t/t?a=1902900993&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fteesopimus.vihreaenergia.fi%2Fproduct%2F822",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://vihreaenergia.fi/sahkosopimukset/verraton/",
       "gradient": [
         "#2A2A22",
         "#4F5040"
       ],
       "features": [
-        "Ensimmäiset 12 kuukautta marginaali 0,34 c/kWh ja perusmaksu 2,99 €/kk",
+        "Ensimmäiset 12 kuukautta marginaali 0,42 c/kWh ja perusmaksu 0 €/kk",
         "Sen jälkeen 0,59 c/kWh ja 4,99 €/kk",
         "Ei määräaikaa",
         "Fossiilivapaa sähkö"
       ],
-      "summary": "Vihreän Älyenergian edullisin pörssisopimus. Ensimmäisen vuoden marginaali on 0,34 c/kWh ja perusmaksu 2,99 €/kk, minkä jälkeen molemmat nousevat samalle tasolle kuin yhtiön Hintalukko-sopimuksessa.",
+      "summary": "Vihreän Älyenergian edullisin pörssisopimus. Ensimmäisen vuoden marginaali on 0,42 c/kWh eikä perusmaksua peritä lainkaan. Vuoden jälkeen marginaali on 0,59 c/kWh ja perusmaksu 4,99 €/kk, eli sama taso kuin yhtiön Hintalukko-sopimuksessa.",
       "pros": [
+        "Kokonainen vuosi ilman perusmaksua",
         "Vertailun matalimpia marginaaleja ensimmäisenä vuonna",
-        "Perusmaksu vain 2,99 €/kk ensimmäisen vuoden",
-        "Ei määräaikaa — voit vaihtaa milloin tahansa"
+        "Ei määräaikaa, voit vaihtaa milloin tahansa"
       ],
       "cons": [
-        "Vuoden jälkeen hinta nousee 0,59 senttiin ja perusmaksu 4,99 euroon",
+        "Vuoden jälkeen marginaali nousee 0,59 senttiin ja perusmaksu 4,99 euroon",
         "Pörssisähkön lasku vaihtelee kuukausittain",
         "Ei hintakattoa toisin kuin saman yhtiön Hintalukossa"
       ],
@@ -1010,10 +1015,10 @@
         ]
       ],
       "campaign": {
-        "label": "0,34 c/kWh · 12 kk",
+        "label": "0,42 c/kWh · 12 kk",
         "months": 12,
-        "basicFee": 2.99,
-        "spotMargin": 0.34
+        "basicFee": 0,
+        "spotMargin": 0.42
       },
       "logo": "/logot/vihrea-alyenergia.png"
     },
@@ -1032,27 +1037,28 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt212.net/t/t?a=2030811273&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fteesopimus.vihreaenergia.fi%2Fproduct%2F811",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://vihreaenergia.fi/sahkosopimukset/vire-tuuli/",
       "gradient": [
         "#26302A",
         "#4A5F4E"
       ],
       "features": [
-        "Pörssihinta + 0,99 c/kWh, marginaali ei nouse myöhemmin",
-        "Perusmaksu 0 € ensimmäiset 12 kuukautta, sen jälkeen 5,99 €/kk",
+        "Ensimmäiset 12 kuukautta marginaali 0,45 c/kWh ja perusmaksu 2,99 €/kk",
+        "Sen jälkeen 0,99 c/kWh ja 5,99 €/kk",
+        "Kaksi ensimmäistä kuukautta ilman perusmaksua, ei mukana vertailun luvussa",
         "100 % uusiutuvaa tuulisähköä alkuperätakuulla",
         "Ei määräaikaa, irtisanomisaika kaksi viikkoa"
       ],
-      "summary": "Pörssisähköä, jonka alkuperä on sataprosenttisesti tuulivoima. Marginaali on 0,99 c/kWh koko ajan, ja perusmaksua ei peritä lainkaan ensimmäisen 12 kuukauden aikana. Sen jälkeen perusmaksu on 5,99 €/kk.",
+      "summary": "Pörssisähköä, jonka alkuperä on sataprosenttisesti tuulivoima. Ensimmäisen vuoden marginaali on 0,45 c/kWh ja perusmaksu 2,99 €/kk, minkä jälkeen marginaali on 0,99 c/kWh ja perusmaksu 5,99 €/kk. Yhtiö lupaa lisäksi kaksi ensimmäistä kuukautta kokonaan ilman perusmaksua; sitä ei ole laskettu vertailun euromäärään, joten todellinen ensimmäinen vuosi jää tätä hieman halvemmaksi.",
       "pros": [
         "Vertailun ainoa täysin uusiutuva pörssisopimus",
-        "Kokonainen vuosi ilman perusmaksua",
-        "Marginaali ei nouse tarjousjakson jälkeen",
+        "Halpa aloitusvuosi: 0,45 c/kWh ja 2,99 €/kk",
+        "Kaksi ensimmäistä kuukautta ilman perusmaksua",
         "Ei määräaikaa"
       ],
       "cons": [
-        "Marginaali 0,99 c/kWh on vertailun korkeampaa päätä",
+        "Vuoden jälkeen marginaali yli kaksinkertaistuu 0,99 senttiin",
         "Normaali perusmaksu 5,99 €/kk on vertailun korkeampaa päätä",
         "Pörssisähkön lasku vaihtelee kuukausittain"
       ],
@@ -1068,9 +1074,10 @@
         ]
       ],
       "campaign": {
-        "label": "Perusmaksu 0 € · 12 kk",
+        "label": "0,45 c/kWh · 12 kk",
         "months": 12,
-        "basicFee": 0
+        "basicFee": 2.99,
+        "spotMargin": 0.45
       },
       "logo": "/logot/vihrea-alyenergia.png"
     },
@@ -1089,7 +1096,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt212.net/t/t?a=2030811273&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fteesopimus.vihreaenergia.fi%2Fproduct%2F580",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://vihreaenergia.fi/sahkosopimukset/?e-filter-52d406c-category=kiintea-hinta",
       "kwhLimit": 7000,
       "gradient": [
@@ -1142,7 +1149,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt212.net/t/t?a=2030810856&as=2098832052&t=2&tk=1&url=https%3A%2F%2Fteesopimus.vihreaenergia.fi%2Fproduct%2F498",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://vihreaenergia.fi/sahkosopimukset/?e-filter-52d406c-category=kiintea-hinta",
       "kwhLimit": 7000,
       "gradient": [
@@ -1495,7 +1502,7 @@
       "reviews": null,
       "affiliateUrl": "https://www.turkuenergia.fi/kotitaloudet/sahko/sahkosopimukset-ja-hinnat/louna-porssi",
       "partner": false,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.turkuenergia.fi/kotitaloudet/sahko/sahkosopimukset-ja-hinnat",
       "region": "Turku",
       "gradient": [
@@ -1656,7 +1663,7 @@
       "name": "Määräaikainen Perussähkö 24 kk",
       "type": "fixed",
       "basicFee": 5.99,
-      "energyPrice": 10.88,
+      "energyPrice": 10.19,
       "spotMargin": null,
       "green": false,
       "fixedTermMonths": 24,
@@ -1664,7 +1671,7 @@
       "reviews": null,
       "affiliateUrl": "https://www.helen.fi/sahko/sahkosopimus/sahkotarjous",
       "partner": false,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.helen.fi/sahko/sahkosopimus/sahkotarjous",
       "region": "Helsinki",
       "gradient": [
@@ -1672,20 +1679,19 @@
         "#4A3C33"
       ],
       "features": [
-        "Kiinteä 10,88 c/kWh koko 24 kuukauden ajan",
-        "Perusmaksu 1,79 €/kk alennuksella, normaalisti 5,99 €/kk",
-        "Helenin tarjoussivu ei kerro, kuinka pitkään perusmaksualennus on voimassa",
+        "Kiinteä 10,19 c/kWh koko 24 kuukauden ajan",
+        "Perusmaksu 0 € kuusi ensimmäistä kuukautta, sitten 5,99 €/kk",
         "Alkuperä muutettavissa uusiutuvaan tai hiilivapaaseen"
       ],
-      "summary": "Helenin kahden vuoden kiinteä sopimus. Energian hinta on 10,88 c/kWh ja perusmaksusta saa 70 prosentin alennuksen, jolloin se on 1,79 €/kk normaalin 5,99 euron sijaan. Helen ei kerro tarjoussivullaan, kuinka kauan alennus on voimassa, joten tarkista se tilauksen yhteydessä.",
+      "summary": "Helenin kahden vuoden kiinteä sopimus. Energian hinta on 10,19 c/kWh ja perusmaksu 5,99 €/kk, mutta kuutta ensimmäistä kuukautta ei laskuteta perusmaksua lainkaan. Vertailun euromäärä ottaa perusmaksuedun huomioon.",
       "pros": [
         "Hinta lukossa kaksi vuotta",
-        "Perusmaksualennus 70 prosenttia",
+        "Kuuden kuukauden perusmaksuetu, arvoltaan 35,94 €",
         "Iso ja vakavarainen yhtiö"
       ],
       "cons": [
         "Kahden vuoden sitoutuminen",
-        "Perusmaksualennuksen kestoa ei kerrota tarjoussivulla",
+        "Perusmaksu 5,99 €/kk etujakson jälkeen on vertailun korkeimpia",
         "Kiinteä hinta häviää pörssille, jos pörssihinta pysyy matalana",
         "Kettu ei välitä tätä sopimusta, joten teet sen Helenin omilla sivuilla"
       ],
@@ -1704,12 +1710,12 @@
           "Koska vertailu, jossa näkyisivät vain palkkiota maksavat yhtiöt, olisi mainos eikä vertailu. Tämän sopimuksen hinnat on luettu yhtiön omalta sivulta, ja nappi vie sinne — Kettu ei ansaitse tästä sopimuksesta mitään."
         ]
       ],
+      "logo": "/logot/helen.png",
       "campaign": {
-        "label": "Perusmaksu 1,79 €/kk · -70 %",
-        "months": 24,
-        "basicFee": 1.79
-      },
-      "logo": "/logot/helen.png"
+        "label": "Perusmaksu 0 € · 6 kk",
+        "months": 6,
+        "basicFee": 0
+      }
     },
     {
       "id": "turku-energia-louna-lahi-6-kk",
@@ -1717,8 +1723,8 @@
       "provider": "Turku Energia",
       "name": "Louna Lähi 6 kk",
       "type": "fixed",
-      "basicFee": 4.95,
-      "energyPrice": 14.2,
+      "basicFee": 5.25,
+      "energyPrice": 14.88,
       "spotMargin": null,
       "green": true,
       "fixedTermMonths": 6,
@@ -1726,7 +1732,7 @@
       "reviews": null,
       "affiliateUrl": "https://www.turkuenergia.fi/kotitaloudet/sahko/sahkosopimukset-ja-hinnat/louna-lahi",
       "partner": false,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://www.turkuenergia.fi/kotitaloudet/sahko/sahkosopimukset-ja-hinnat/louna-lahi",
       "region": "Turku",
       "gradient": [
@@ -1734,8 +1740,8 @@
         "#6B5745"
       ],
       "features": [
-        "Kiinteä 14,20 c/kWh kuuden kuukauden ajan",
-        "Perusmaksu 4,95 €/kk",
+        "Kiinteä 14,88 c/kWh kuuden kuukauden ajan",
+        "Perusmaksu 5,25 €/kk",
         "100 % uusiutuvaa: tuuli, vesi ja biomassa",
         "Lyhyt määräaika, sitoo vain puoli vuotta"
       ],
@@ -2460,25 +2466,24 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt291.com/t/t?a=2040628482&as=2098832052&t=2&tk=1",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://sahkotytot.fi/sahkosopimukset/joustava-sahkosopimus/",
       "gradient": [
         "#23201C",
         "#453C33"
       ],
       "features": [
-        "Pörssihinta + 0,34 c/kWh neljä ensimmäistä kuukautta, perusmaksu 0 €",
-        "Neljän kuukauden jälkeen marginaali 0,54 c/kWh 31.3.2027 asti",
+        "Pörssihinta + 0,28 c/kWh kolme ensimmäistä kuukautta, perusmaksu 0 €",
+        "Kolmen kuukauden jälkeen marginaali 0,68 c/kWh 30.4.2027 asti",
         "Sen jälkeen 1,99 c/kWh ja perusmaksu 5,95 €/kk",
         "Toistaiseksi voimassa oleva, ei määräaikaa",
-        "Tarjoushinta vain uusille asiakkaille",
-        "Hiilinegatiivisesti tuotettu sähkö, alkuperän voi vaihtaa uusiutuvaan"
+        "Tarjoushinta vain uusille asiakkaille"
       ],
-      "summary": "Pörssisopimus, jonka marginaali nousee kahdessa portaassa: 0,34 c/kWh neljä ensimmäistä kuukautta ilman perusmaksua, sitten 0,54 c/kWh 31.3.2027 asti ja lopuksi 1,99 c/kWh perusmaksun 5,95 €/kk kanssa. Vertailun euromäärä lasketaan varovaisesti tarjousjakson jälkeisellä 1,99 sentillä, joten todellinen ensimmäinen vuosi jää tätä halvemmaksi.",
+      "summary": "Pörssisopimus, jonka marginaali nousee kolmessa portaassa: 0,28 c/kWh kolme ensimmäistä kuukautta ilman perusmaksua, sitten 0,68 c/kWh 30.4.2027 asti ja lopuksi 1,99 c/kWh perusmaksun 5,95 €/kk kanssa. Vertailun euromäärä laskee tarjousjakson jälkeiset kuukaudet 1,99 sentillä, joten todellinen ensimmäinen vuosi jää tätä halvemmaksi.",
       "pros": [
-        "Tarjousjakson marginaali 0,34 c/kWh on vertailun pienimpiä",
-        "Neljä ensimmäistä kuukautta ilman perusmaksua",
-        "Väliporras 0,54 c/kWh jatkuu 31.3.2027 asti, eli alennus kestää yli vuoden",
+        "Tarjousjakson marginaali 0,28 c/kWh on vertailun pienimpiä",
+        "Kolme ensimmäistä kuukautta ilman perusmaksua",
+        "Väliporras 0,68 c/kWh jatkuu 30.4.2027 asti",
         "Ei määräaikaa, voit vaihtaa milloin tahansa ilman korvausta"
       ],
       "cons": [
@@ -2490,8 +2495,8 @@
       "bestFor": "Valitse tämä, jos aiot seurata hintaa ja kilpailuttaa uudelleen viimeistään keväällä 2027, kun marginaali nousee 1,99 senttiin.",
       "faq": [
         [
-          "Miksi vertailun hinta on korkeampi kuin sivulla lukeva 0,34 senttiä?",
-          "Koska 0,34 c/kWh on voimassa neljä kuukautta. Vertailun euromäärä kertoo, mitä sopimus maksaa vuoden mittaan, ja siihen lasketaan mukaan myös tarjousjakson jälkeinen hinta. Tässä sopimuksessa on lisäksi väliporras 0,54 c/kWh 31.3.2027 asti, jota laskurimme ei vielä huomioi, joten todellinen ensimmäinen vuosi on vertailun lukua halvempi."
+          "Miksi vertailun hinta on korkeampi kuin sivulla lukeva 0,28 senttiä?",
+          "Koska 0,28 c/kWh on voimassa kolme kuukautta. Vertailun euromäärä kertoo, mitä sopimus maksaa vuoden mittaan, ja siihen lasketaan mukaan myös tarjousjakson jälkeinen hinta."
         ],
         [
           "Mitä marginaali tarkoittaa?",
@@ -2499,10 +2504,10 @@
         ]
       ],
       "campaign": {
-        "label": "0,34 c/kWh · 4 kk",
-        "months": 4,
+        "label": "0,28 c/kWh · 3 kk",
+        "months": 3,
         "basicFee": 0,
-        "spotMargin": 0.34
+        "spotMargin": 0.28
       },
       "logo": "/logot/sahkotytot.png"
     },
@@ -2513,7 +2518,7 @@
       "name": "Kiinteä 6–24 kk",
       "type": "fixed",
       "basicFee": 5.95,
-      "energyPrice": 10.89,
+      "energyPrice": 10.49,
       "spotMargin": null,
       "green": true,
       "fixedTermMonths": 24,
@@ -2521,7 +2526,7 @@
       "reviews": null,
       "affiliateUrl": "https://go.adt291.com/t/t?a=2040628482&as=2098832052&t=2&tk=1",
       "partner": true,
-      "checkedAt": "2026-10-25",
+      "checkedAt": "2026-12-13",
       "sourceUrl": "https://sahkotytot.fi/sahkosopimukset/kiintea-sahkosopimus/",
       "kwhLimit": 10000,
       "gradient": [
@@ -2529,22 +2534,21 @@
         "#4E4136"
       ],
       "features": [
-        "Neljä kestoa: 24 kk 10,89 snt/kWh, 12 kk 11,59, 9 kk 12,49, 6 kk 13,99",
+        "Neljä kestoa: 9 kk 10,09 snt/kWh, 24 kk 10,49, 12 kk 11,19, 6 kk 12,49",
         "Ensimmäinen kuukausi ilman perusmaksua",
         "Perusmaksu 5,95 €/kk kaikissa kestoissa",
-        "Vain alle 10 000 kWh vuodessa kuluttaviin kohteisiin",
-        "Hiilinegatiivisesti tuotettu sähkö, alkuperän voi vaihtaa uusiutuvaan"
+        "Vain alle 10 000 kWh vuodessa kuluttaviin kohteisiin"
       ],
-      "summary": "Sähkötyttöjen kiinteä sopimus neljällä kestolla. Kahden vuoden kausi maksaa 10,89 snt/kWh ja puolen vuoden kausi 13,99 snt/kWh, eli lyhyt sitoutuminen maksaa selvästi enemmän. Perusmaksu on kaikissa kestoissa 5,95 €/kk ja ensimmäinen kuukausi on perusmaksuton. Vertailussa käytetään edullisinta 24 kuukauden kautta.",
+      "summary": "Sähkötyttöjen kiinteä sopimus neljällä kestolla. Hinnat eivät seuraa sopimuksen pituutta: halvin on 9 kuukauden kausi 10,09 snt/kWh, sitten 24 kuukautta 10,49 snt/kWh, 12 kuukautta 11,19 snt/kWh ja kallein on 6 kuukautta 12,49 snt/kWh. Perusmaksu on kaikissa kestoissa 5,95 €/kk ja ensimmäinen kuukausi on perusmaksuton. Vertailussa käytetään 24 kuukauden kautta.",
       "pros": [
         "Neljä kestoa: 6, 9, 12 tai 24 kuukautta",
         "Hinta lukossa koko sopimuskauden",
         "Ensimmäinen kuukausi ilman perusmaksua",
-        "Hiilinegatiivinen tuotanto ilman lisämaksua"
+        "9 kuukauden kausi on tällä hetkellä energiahinnaltaan halvin"
       ],
       "cons": [
         "Perusmaksu 5,95 €/kk on vertailun korkeampaa päätä",
-        "Lyhyet kaudet ovat huomattavasti kalliimpia",
+        "6 ja 12 kuukauden kaudet ovat selvästi kalliimpia kuin 9 ja 24 kuukauden",
         "Ei sovi omakotitaloon eikä sähkölämmitteiseen taloon: raja on 10 000 kWh vuodessa",
         "Kiinteä hinta häviää pörssille, jos pörssihinta pysyy matalana",
         "Nuori yhtiö, perustettu 2025"
@@ -2557,7 +2561,7 @@
         ],
         [
           "Miksi vertailussa käytetään 24 kuukauden hintaa?",
-          "Koska se on kestoista edullisin: 10,89 snt/kWh, kun 12 kuukautta maksaa 11,59, 9 kuukautta 12,49 ja 6 kuukautta 13,99 snt/kWh. Lyhyemmän kauden voi valita tilauslomakkeella, mutta se maksaa enemmän."
+          "Koska se on pisin kausi ja siksi vertailukelpoisin muiden kahden vuoden sopimusten kanssa. Huomaa, että 9 kuukauden kausi on tällä hetkellä energiahinnaltaan halvempi (10,09 snt/kWh), kun 24 kuukautta maksaa 10,49, 12 kuukautta 11,19 ja 6 kuukautta 12,49 snt/kWh. Lyhyemmän kauden voi valita tilauslomakkeella."
         ]
       ],
       "campaign": {
