@@ -379,15 +379,75 @@ avata ikkuna — peruuttamisen on oltava yhtä helppoa kuin antamisen
 ## Kettu-botti — alakulman avustaja
 
 Lisätty 13.12.2026 Jessen pyynnöstä, esikuvana Hehkun "Hehkuttaja".
-Kolme tiedostoa: `lib/kettu-context.ts` (tietopohja),
-`app/api/kettu/route.ts` (rajapinta ja kehote), `components/KettuChat.tsx`
-(kupla). Mountattu `app/layout.tsx`:ään, eli näkyy joka sivulla.
+Viisi tiedostoa: `lib/kettu-ohjattu.ts` (luvut ohjattuun tilaan),
+`lib/kettu-puu.ts` (ohjatut vastaukset), `lib/kettu-context.ts`
+(kielimallin tietopohja), `app/api/kettu/route.ts` (rajapinta ja
+kehote), `components/KettuChat.tsx` (kupla). Mountattu
+`app/layout.tsx`:ään, eli näkyy joka sivulla.
 
-**Vaatii `ANTHROPIC_API_KEY`-ympäristömuuttujan.** Paikallisesti
-`.env.local`, tuotannossa Vercelin Settings → Environment Variables.
-Avain tulee voimaan vasta seuraavassa julkaisussa. Ilman avainta sivusto
-toimii normaalisti ja kupla kertoo kävijälle, ettei Kettu nyt vastaa.
-Malli on `claude-haiku-5-5`, vaihdettavissa yhdeltä riviltä reitissä.
+### Kaksi tilaa, ja avain ratkaisee kumpi
+
+**Jessen päätös 16.12.2026: ohjattu Kettu ensin, kielimalli
+myöhemmin.** Taustalla kysymys "miten saan sen toimimaan ilmaiseksi".
+Vastaus laskettiin: kielimallin ilmaistasojen sitova rajoite ei ole
+pyyntöjen määrä vaan tokenit, ja koska sopimustaulukko lähtee mukaan
+joka viestissä (noin 4 200 syötetokenia), Groqin 200 000 tokenin
+vuorokausikiintiö riittää noin **43 viestiin päivässä**. Kiintiön
+loputtua botti vaikenee kesken päivän, mikä on huonompi kuin ei bottia
+lainkaan: rikkinäinen työkalu vie uskottavuutta myös luvuilta.
+Googlen ilmaistasolla syötteitä voidaan lisäksi käyttää
+tuotekehitykseen, mikä on ETA-alueen kävijöiden kanssa oma
+selvityksensä. Maksullinen on noin 6 $ / 1 000 viestiä.
+
+| | Ohjattu (nyt) | Kielimalli |
+|---|---|---|
+| Kytkeytyy | ei `ANTHROPIC_API_KEY`:tä | avain asetettu |
+| Vastaukset | `lib/kettu-puu.ts`, kiinteät | malli, kehote reitissä |
+| Vapaa kysymys | "en osaa vielä", kirjataan | vastataan |
+| Kulu | 0 | noin 6 $ / 1 000 viestiä |
+
+**Kytkin on avain itse, eikä erillistä kytkintä saa lisätä.**
+`app/layout.tsx` antaa `tekoaly={Boolean(process.env.ANTHROPIC_API_KEY)}`.
+Erillinen lippu olisi toinen totuus samasta asiasta, ja kahdesta
+totuudesta toinen unohtuu väärään asentoon: pahimmassa tapauksessa
+kupla lupaisi vastata vapaisiin kysymyksiin eikä vastaisi. Avain
+`.env.local`iin paikallisesti ja Vercelin Settings → Environment
+Variables tuotantoon; muutos tulee voimaan vasta seuraavassa
+julkaisussa. Malli on `claude-haiku-5-5`, vaihdettavissa yhdeltä
+riviltä reitissä.
+
+### Ohjatun tilan säännöt
+
+**Luvut tulevat `lib/kettu-ohjattu.ts`:stä, eivät tekstistä.** Jos
+lisäät vastauksen, joka mainitsee hinnan, lisää luku `KettuLuvut`iin.
+Tekstiin kovakoodattu luku vanhenee seuraavassa hintatarkistuksessa,
+eikä kukaan muista korjata sitä chatista. Tarkistettu 16.12.2026: yhtään
+kovakoodattua lukua ei ole.
+
+**Jokaisen luvun yhteydessä lukee "ilman alennuksia" (Jessen vaatimus
+16.12.2026).** Ohjatun Ketun luvut ovat kampanjan jälkeisiä pysyviä
+hintoja, mutta teksti ei sanonut sitä ääneen. Kävijä olisi verrannut
+chatin lukua vertailussa näkyvään kampanjahintaan, huomannut ne
+erisuuriksi ja päätellyt toisen olevan väärin. Luku oli oikea, mutta
+ilman sanaparia se luettiin vääräksi, ja epäilys kohdistuu silloin
+koko vertailuun. Älä vaihda muotoon "kampanjan jälkeen": se olettaa
+kävijän tietävän, että kampanja on olemassa.
+
+**Luvut lasketaan palvelimella ja annetaan propsina.** Jos `KettuChat`
+toisi `data/electricity.json`:in itse, koko tiedosto päätyisi selaimen
+nippuun jokaisella sivulla, myös blogissa.
+
+**Jokaisesta solmusta on päästävä eteenpäin.** Umpikuja on ohjatun
+keskustelun pahin vika. Tarkistettu 16.12.2026: kahdeksan solmua,
+ei umpikujia eikä rikkinäisiä viittauksia.
+
+**Vapaat kysymykset kirjataan `/api/track`iin, eivät GA4:ään.** Kävijän
+itse kirjoittama teksti voi sisältää mitä tahansa, eikä sellaista
+lähetetä Googlelle. GA4:ään menee vain tieto että kysymys esitettiin.
+Tämä loki on se tieto, jolla kielimallista päätetään. **Kirjaaminen
+kerrotaan kuplan alarivillä, eikä sitä riviä saa poistaa.**
+TEKEMÄTTÄ: sama asia pitää mainita `/tietosuoja`-sivulla ennen kuin
+kupla menee tuotantoon.
 
 **Hintasääntö on sama kuin muualla, ja se on toteutettu kehotteessa.**
 Malli saa jokaisessa pyynnössä `buildKettuContext()`-taulukon ja kielto
@@ -395,6 +455,28 @@ puhua yhdestäkään luvusta sen ulkopuolelta. Jos kehotteen kieltoja
 löysää, botti alkaa vastata koulutusaineistonsa hinnoilla, jotka ovat
 vanhoja ja eri yhtiöiltä. Kävijä ei näe eroa. Se on sama virhe kuin
 Hehku-tapaus lokakuussa 2026, mutta automatisoituna.
+
+**Ketju on testattu oikeasti, ja testi löysi kaatavan vian.** 13.12.2026
+koko polku ajettiin paikallista valepalvelinta vastaan, joka puhuu
+Anthropicin SSE-muotoa (`ANTHROPIC_BASE_URL`). Testi paljasti, että
+reitti ei palauttanut yhtään merkkiä: `ReadableStream`in `pull`
+kutsutaan uudelleen vain jos se on lähettänyt jotain, ja Anthropicin
+virran ensimmäinen tapahtuma `message_start` ei sisällä tekstiä.
+Ensimmäinen pull siis luki sen, palasi tyhjänä, eikä toista kutsua
+tullut. Reitti palautti 200 ja jäi roikkumaan kunnes yhteys katkesi.
+
+**Tämä on se vikatyyppi, jota tsc ei löydä koskaan**: tyypit olivat
+oikein, mitään ei kaatunut, lokiin ei tullut virhettä. Jos muokkaat
+streamausta, aja sama testi uudelleen äläkä luota siihen että koodi
+näyttää oikealta. Korjaus on silmukka `pull`in sisällä, ja sen
+kommentissa on koko perustelu.
+
+Testattu ja todettu toimivaksi: streamaus (15 palaa, ensimmäinen
+112 ms), rikkinäisten SSE-rivien kokoaminen, viestirajat (16 viestiä,
+600 merkkiä), virhepolut (400 rikkinäisestä JSONista, 503 ilman
+avainta) ja se että järjestelmäkehotteeseen menee oikeasti
+sopimusdata. **Selaimessa näkyvää käyttöliittymää ei ole testattu
+ajossa**, koska sandboxista ei saa selainta paikalliseen palvelimeen.
 
 **Botti ei laske, laskuri laskee.** Kokonaishinta riippuu kulutuksesta,
 jota botti ei tiedä. Kehote ohjaa laskuriin sen sijaan että arvaisi.
@@ -456,9 +538,11 @@ ovat jo sanoneet ei. Esiintuloviive on `ESIIN_MS`, liuku on
 päälle mobiilissa. Z-indeksit: evästeikkuna 80, Kettu 70, StickyApply 30.
 Älä nosta Kettua kahdeksaankymmeneen.
 
-**Vastuuvapauslauseke kuplan alalaidassa on pakollinen.** Kielimalli voi
-erehtyä myös oikealla datalla, eikä sivuston lupaus lukujen
-paikkansapitävyydestä saa ulottua koneen puheeseen ilman varausta.
+**Kuplan alarivi on pakollinen, ja se on eri kummassakin tilassa.**
+Kielimallitilassa se varaa, että botti voi erehtyä myös oikealla
+datalla. Ohjatussa tilassa Kettu ei ole tekoäly, joten niin ei saa
+sanoa; siinä kerrotaan tarkistuspäivä ja se, että vapaat kysymykset
+kirjataan. Älä poista kumpaakaan riviä.
 
 ## Keskeneräiset asiat
 

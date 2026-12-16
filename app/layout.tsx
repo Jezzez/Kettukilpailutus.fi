@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import KettuChat from "@/components/KettuChat";
+import { kettuLuvut } from "@/lib/kettu-ohjattu";
 import { GA_CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { OG_IMAGE, SITE } from "@/lib/data";
 import "./globals.css";
@@ -199,7 +200,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           sitä kupla näkyy mutta kertoo kävijälle, ettei Kettu vastaa.
           Ks. app/api/kettu/route.ts.
         */}
-        <KettuChat />
+        <KettuChat
+          luvut={kettuLuvut()}
+          /*
+            KIELIMALLI KYTKEYTYY AVAIMESTA, EI ERILLISESTÄ KYTKIMESTÄ.
+
+            Ilman `ANTHROPIC_API_KEY`:tä Kettu on ohjattu: valmiit
+            kysymykset, valmiit vastaukset, oikeat luvut datasta. Avain
+            Verceliin ja seuraava julkaisu, niin sama kupla alkaa
+            vastata vapaisiin kysymyksiin.
+
+            Erillinen kytkin olisi toinen totuus samasta asiasta, ja
+            kahdesta totuudesta toinen unohtuu aina väärään asentoon:
+            avain olisi paikallaan mutta kytkin pois, tai pahemmin
+            toisin päin, jolloin kupla lupaisi vastata eikä vastaisi.
+          */
+          tekoaly={Boolean(process.env.ANTHROPIC_API_KEY)}
+        />
         {/*
           VERCEL WEB ANALYTICS.
 

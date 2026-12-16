@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUp, Search, X } from "lucide-react";
+import { ArrowUp, ExternalLink, Search, X } from "lucide-react";
 import { GA_CONSENT_STORAGE_KEY, trackEvent } from "@/lib/analytics";
+import type { KettuLuvut } from "@/lib/kettu-ohjattu";
+import { ALOITUS, KYSYMYS, VAPAA_VASTAUS, rakennaPuu, type Jatko, type Solmu } from "@/lib/kettu-puu";
 
 /*
   ======================================================================
@@ -77,23 +79,44 @@ import { GA_CONSENT_STORAGE_KEY, trackEvent } from "@/lib/analytics";
   joka tuottaa rahaa.
 */
 
-type Viesti = { role: "user" | "assistant"; content: string };
+type Viesti = {
+  role: "user" | "assistant";
+  content: string;
+  /** Vain ohjatussa tilassa: linkki sivustolle ja jatkokysymykset. */
+  linkki?: { teksti: string; href: string };
+  jatkot?: Jatko[];
+};
 type Tila = "kurkistus" | "auki" | "piilossa";
 
-/** Kolme kysymystä, jotka kävijä oikeasti kysyy ennen vaihtoa. */
-const EHDOTUKSET = [
-  "Löydä minulle sopiva sähkösopimus",
-  "Pörssi vai kiinteä: kumpi minulle?",
-  "Mitä marginaali tarkoittaa?",
-];
+/*
+  EHDOTUKSET TULEVAT KESKUSTELUPUUSTA, EIVÄT TÄSTÄ TIEDOSTOSTA.
+
+  Sama sanamuoto näkyy kolmessa paikassa: kurkistuksen painikkeessa,
+  keskustelun painikkeessa ja kävijän omana viestinä sen jälkeen kun
+  hän on painanut. Kun teksti on yhdessä paikassa, ne eivät voi
+  erkaantua.
+*/
+const EHDOTUKSET: Jatko[] = ALOITUS.map((id) => ({ teksti: KYSYMYS[id], id }));
 
 /** Kurkistuksessa näkyy kaksi ensimmäistä, keskustelussa kaikki. */
 const KURKISTUS_EHDOTUKSET = EHDOTUKSET.slice(0, 2);
 
-const TERVEHDYS_LYHYT = "Moi! Nimeni on Kettu. Miten voin auttaa?";
+/*
+  YKSI TERVEHDYS, EI KAHTA.
 
-const TERVEHDYS =
-  "Moi, olen Kettu. Autan sähkösopimuksen valinnassa ja kerron mitä vertailun luvut tarkoittavat. Omat euromääräsi saat laskurista: /sahkosopimukset";
+  Tässä oli aiemmin erikseen lyhyt kurkistusteksti ja pidempi
+  avausviesti, joka päättyi kehotukseen "Omat euromääräsi saat
+  laskurista: /sahkosopimukset". Jesse poisti sen 13.12.2026, ja poisto
+  on perusteltu: kupla on avustaja, ei toinen bannerimainos. Kävijä on
+  jo vertailusivulla tai pääsee sinne navigaatiosta, ja laskuriin
+  ohjaaminen ennen kuin hän on kysynyt mitään on vastaus ilman
+  kysymystä. Malli ohjaa laskuriin silloin kun se on oikea vastaus;
+  se on kirjoitettu järjestelmäkehotteeseen.
+
+  Kaksi eri tervehdystä oli myös pieni epäjohdonmukaisuus: kupla sanoi
+  yhtä ja keskustelu toista, vaikka kyse on samasta hetkestä.
+*/
+const TERVEHDYS = "Moi! Nimeni on Kettu. Miten voin auttaa?";
 
 /*
   VIIVE ENNEN ESIINTULOA.
@@ -112,7 +135,24 @@ const ESIIN_MS = 1500;
 /** Istunnon mittainen muisti sille, että kävijä sulki kuplan. */
 const SULJETTU_AVAIN = "kettu-chat-suljettu";
 
-export default function KettuChat() {
+export default function KettuChat({
+  luvut,
+  tekoaly,
+}: {
+  /** Vertailun omat luvut ohjattuja vastauksia varten. Lasketaan
+   *  palvelimella `app/layout.tsx`:ssä, ks. lib/kettu-ohjattu.ts. */
+  luvut: KettuLuvut;
+  /*
+    KUMPI KETTU: OHJATTU VAI KIELIMALLI.
+
+    Tämä ei ole erillinen kytkin, jonka voi unohtaa väärään asentoon.
+    `app/layout.tsx` antaa tähän sen, onko `ANTHROPIC_API_KEY`
+    asetettu. Avaimen lisääminen Verceliin kytkee kielimallin päälle,
+    poistaminen palauttaa ohjatun Ketun. Erillinen kytkin olisi toinen
+    totuus samasta asiasta, ja kaksi totuutta erkanee aina.
+  */
+  tekoaly: boolean;
+}) {
   const [kiinnitetty, setKiinnitetty] = useState(false);
   const [sallittu, setSallittu] = useState(false);
   const [esilla, setEsilla] = useState(false);
@@ -124,6 +164,8 @@ export default function KettuChat() {
   const [syote, setSyote] = useState("");
   const [odottaa, setOdottaa] = useState(false);
   const [virhe, setVirhe] = useState<string | null>(null);
+
+  const puu = useMemo(() => rakennaPuu(luvut), [luvut]);
 
   const lokiRef = useRef<HTMLDivElement>(null);
   const kenttaRef = useRef<HTMLTextAreaElement>(null);
@@ -214,6 +256,79 @@ export default function KettuChat() {
     }
   }, []);
 
+  /*
+    OHJATTU VASTAUS. EI VERKKOA, EI KULUJA, EI ODOTUSTA.
+
+    Solmu haetaan puusta ja työnnetään suoraan keskusteluun. Vastaus
+    ilmestyy kerralla, mikä on tässä oikein: kirjain kerrallaan
+    piirtyvä teksti jäljittelisi ajattelua, jota ei tapahdu, ja se on
+    pieni valhe siitä mitä kupla on.
+  */
+  const vastaaOhjattu = useCallback(
+    (id: string) => {
+      const solmu: Solmu | undefined = puu[id];
+      if (!solmu) return;
+
+      avaa();
+      setVirhe(null);
+      setSyote("");
+      setViestit((edelliset) => [
+        ...edelliset,
+        { role: "user", content: KYSYMYS[id] ?? id },
+        {
+          role: "assistant",
+          content: solmu.vastaus.join("\n\n"),
+          linkki: solmu.linkki,
+          jatkot: solmu.jatkot,
+        },
+      ]);
+
+      trackEvent("kettu_ohjattu", { aihe: id });
+    },
+    [avaa, puu]
+  );
+
+  /*
+    VAPAA KYSYMYS ILMAN KIELIMALLIA.
+
+    Kettu sanoo suoraan ettei osaa, ja kysymys kirjataan omaan
+    lokiin. Juuri tämä loki on se tieto, jonka perusteella
+    kielimallista päätetään: ilman sitä päätös olisi arvaus siitä,
+    mitä kävijät haluaisivat kysyä.
+
+    Kysymys menee sivuston OMAAN päätepisteeseen eikä Googlelle.
+    Kävijän itse kirjoittama teksti voi sisältää mitä tahansa, eikä
+    sellaista lähetetä kolmannelle osapuolelle analytiikkana. GA4:ään
+    menee vain tieto siitä, että vapaa kysymys esitettiin.
+  */
+  const vastaaVapaaseen = useCallback(
+    (puhdas: string) => {
+      avaa();
+      setVirhe(null);
+      setSyote("");
+      setViestit((edelliset) => [
+        ...edelliset,
+        { role: "user", content: puhdas },
+        {
+          role: "assistant",
+          content: VAPAA_VASTAUS.vastaus.join("\n\n"),
+          jatkot: VAPAA_VASTAUS.jatkot,
+        },
+      ]);
+
+      trackEvent("kettu_vapaa_kysymys", { pituus: puhdas.length });
+
+      try {
+        const runko = JSON.stringify({ kettuKysymys: puhdas.slice(0, 300), ts: Date.now() });
+        if (navigator.sendBeacon) navigator.sendBeacon("/api/track", runko);
+        else void fetch("/api/track", { method: "POST", body: runko, keepalive: true });
+      } catch {
+        /* Kirjauksen epäonnistuminen ei saa näkyä kävijälle. */
+      }
+    },
+    [avaa]
+  );
+
   const laheta = useCallback(
     async (teksti: string) => {
       const puhdas = teksti.trim();
@@ -268,6 +383,28 @@ export default function KettuChat() {
     [avaa, odottaa, viestit]
   );
 
+  /*
+    YKSI SISÄÄNKÄYNTI MOLEMPIIN TILOIHIN.
+
+    Painikkeet eivät tiedä kumpi Kettu on käytössä. Jos tietäisivät,
+    kielimallin kytkeminen päälle vaatisi muutoksen jokaiseen
+    painikkeeseen, ja yksi niistä jäisi muuttamatta.
+  */
+  const kysy = useCallback(
+    (j: Jatko) => {
+      if (tekoaly) void laheta(j.teksti);
+      else vastaaOhjattu(j.id);
+    },
+    [laheta, tekoaly, vastaaOhjattu]
+  );
+
+  const lahetaKentta = useCallback(() => {
+    const puhdas = syote.trim();
+    if (!puhdas || odottaa) return;
+    if (tekoaly) void laheta(puhdas);
+    else vastaaVapaaseen(puhdas);
+  }, [laheta, odottaa, syote, tekoaly, vastaaVapaaseen]);
+
   if (!kiinnitetty || !sallittu || !esilla) return null;
 
   return createPortal(
@@ -289,7 +426,10 @@ export default function KettuChat() {
             odottaa={odottaa}
             syote={syote}
             setSyote={setSyote}
-            laheta={laheta}
+            kysy={kysy}
+            lahetaKentta={lahetaKentta}
+            tekoaly={tekoaly}
+            tarkistettu={luvut.tarkistettu}
             kenttaRef={kenttaRef}
             lokiRef={lokiRef}
             onSulje={() => setTila("kurkistus")}
@@ -312,12 +452,12 @@ export default function KettuChat() {
         {tila === "kurkistus" && (
           <>
             <div className="hidden w-[380px] flex-col gap-2.5 sm:flex">
-              <Kurkistus onAvaa={avaa} onSulje={sulje} onEhdotus={(k) => void laheta(k)} />
+              <Kurkistus onAvaa={avaa} onSulje={sulje} onEhdotus={kysy} />
               <Hakupalkki
                 syote={syote}
                 setSyote={setSyote}
                 odottaa={odottaa}
-                onLahetys={() => void laheta(syote)}
+                onLahetys={lahetaKentta}
                 onTarkennus={avaa}
               />
             </div>
@@ -344,7 +484,7 @@ function Kurkistus({
 }: {
   onAvaa: () => void;
   onSulje: () => void;
-  onEhdotus: (kysymys: string) => void;
+  onEhdotus: (j: Jatko) => void;
 }) {
   return (
     <div className="theme-light pointer-events-auto relative kettu-esiin rounded-2xl border border-line bg-white px-4 py-3.5 shadow-[0_14px_44px_-14px_rgba(74,26,2,0.42)]">
@@ -369,18 +509,18 @@ function Kurkistus({
             onClick={onAvaa}
             className="block w-full text-left text-[13.5px] leading-relaxed text-ink/80"
           >
-            {TERVEHDYS_LYHYT}
+            {TERVEHDYS}
           </button>
 
           <div className="mt-2.5 flex flex-col items-start gap-1.5">
-            {KURKISTUS_EHDOTUKSET.map((kysymys) => (
+            {KURKISTUS_EHDOTUKSET.map((j) => (
               <button
-                key={kysymys}
+                key={j.id}
                 type="button"
-                onClick={() => onEhdotus(kysymys)}
+                onClick={() => onEhdotus(j)}
                 className="press max-w-full rounded-lg bg-accentSoft px-2.5 py-1.5 text-left text-[12.5px] font-semibold text-accentDark transition-colors hover:bg-peach"
               >
-                {kysymys}
+                {j.teksti}
               </button>
             ))}
           </div>
@@ -446,7 +586,10 @@ function Keskustelu({
   odottaa,
   syote,
   setSyote,
-  laheta,
+  kysy,
+  lahetaKentta,
+  tekoaly,
+  tarkistettu,
   kenttaRef,
   lokiRef,
   onSulje,
@@ -456,7 +599,10 @@ function Keskustelu({
   odottaa: boolean;
   syote: string;
   setSyote: (v: string) => void;
-  laheta: (teksti: string) => Promise<void>;
+  kysy: (j: Jatko) => void;
+  lahetaKentta: () => void;
+  tekoaly: boolean;
+  tarkistettu: string;
   kenttaRef: React.RefObject<HTMLTextAreaElement>;
   lokiRef: React.RefObject<HTMLDivElement>;
   onSulje: () => void;
@@ -499,7 +645,14 @@ function Keskustelu({
         aria-live="polite"
       >
         {viestit.map((v, i) => (
-          <div key={i} className={v.role === "user" ? "flex justify-end" : "flex justify-start"}>
+          <div
+            key={i}
+            className={
+              v.role === "user"
+                ? "flex justify-end"
+                : "flex flex-col items-start gap-2"
+            }
+          >
             <div
               className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
                 v.role === "user"
@@ -509,6 +662,38 @@ function Keskustelu({
             >
               {v.content ? <Teksti teksti={v.content} /> : <Kirjoittaa />}
             </div>
+
+            {/*
+              LINKKI ON OMA NAPPINSA, EI LINKKI TEKSTIN SEASSA.
+
+              Tässä kupla ansaitsee: ohjaus vertailuun on sen ainoa
+              tuotollinen tehtävä. Tekstin sisään upotettu osoite
+              hukkuu lauseeseen, oranssi nappi ei.
+            */}
+            {v.linkki && (
+              <Link
+                href={v.linkki.href}
+                className="press lift inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2 text-[13px] font-bold text-onEmber"
+              >
+                {v.linkki.teksti}
+                <ExternalLink size={13} aria-hidden />
+              </Link>
+            )}
+
+            {v.jatkot && v.jatkot.length > 0 && (
+              <div className="flex flex-col items-start gap-1.5">
+                {v.jatkot.map((j) => (
+                  <button
+                    key={j.id}
+                    type="button"
+                    onClick={() => kysy(j)}
+                    className="press rounded-lg border border-accent/25 bg-accentSoft px-3 py-1.5 text-left text-[12.5px] font-semibold text-accentDark transition-colors hover:bg-peach"
+                  >
+                    {j.teksti}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ))}
 
@@ -523,14 +708,14 @@ function Keskustelu({
             osaa, joten hän ei kysy mitään. */}
         {viestit.length === 1 && !odottaa && (
           <div className="flex flex-col items-start gap-2 pt-1">
-            {EHDOTUKSET.map((kysymys) => (
+            {EHDOTUKSET.map((j) => (
               <button
-                key={kysymys}
+                key={j.id}
                 type="button"
-                onClick={() => void laheta(kysymys)}
+                onClick={() => kysy(j)}
                 className="press rounded-lg border border-accent/25 bg-accentSoft px-3 py-1.5 text-left text-[12.5px] font-semibold text-accentDark transition-colors hover:bg-peach"
               >
-                {kysymys}
+                {j.teksti}
               </button>
             ))}
           </div>
@@ -540,7 +725,7 @@ function Keskustelu({
       <form
         onSubmit={(ev) => {
           ev.preventDefault();
-          void laheta(syote);
+          lahetaKentta();
         }}
         className="flex shrink-0 items-end gap-2 border-t border-line bg-white px-3 py-3"
       >
@@ -554,7 +739,7 @@ function Keskustelu({
                tuntuisi rikkinäiseltä. */
             if (ev.key === "Enter" && !ev.shiftKey) {
               ev.preventDefault();
-              void laheta(syote);
+              lahetaKentta();
             }
           }}
           rows={1}
@@ -574,16 +759,26 @@ function Keskustelu({
       </form>
 
       {/*
-        VASTUUVAPAUS ON PAKOLLINEN, EI KOHTELIAISUUTTA.
+        ALARIVI KERTOO TOTUUDEN SIITÄ, MIKÄ KETTU ON JUURI NYT.
 
-        Botti on kielimalli, ja kielimalli voi erehtyä myös silloin kun
-        sille on annettu oikeat luvut. Sivuston koko lupaus on, että
-        luvut pitävät paikkansa, joten se lupaus ei saa ulottua koneen
-        puheeseen ilman varausta. Älä poista tätä riviä.
+        Kielimallitilassa varaus on pakollinen: malli voi erehtyä myös
+        silloin kun sille on annettu oikeat luvut, eikä sivuston lupaus
+        lukujen paikkansapitävyydestä saa ulottua koneen puheeseen
+        ilman varausta.
+
+        Ohjatussa tilassa Kettu EI ole tekoäly, joten niin ei saa
+        sanoa. Vastaukset ovat kiinteitä ja luvut tulevat
+        `data/electricity.json`:ista. Sen sijaan siinä kerrotaan, että
+        vapaat kysymykset kirjataan, koska niin oikeasti tehdään.
+        Kirjaamisesta vaikeneminen olisi täsmälleen se temppu, jota
+        tämä sivusto ei tee.
+
+        ÄLÄ POISTA KUMPAAKAAN RIVIÄ.
       */}
       <p className="shrink-0 border-t border-line bg-mist/60 px-4 py-2 text-[10.5px] leading-tight text-ink/50">
-        Kettu on tekoäly ja voi erehtyä. Sitovat hinnat ja ehdot näet aina sähköyhtiön omalta
-        sivulta.
+        {tekoaly
+          ? "Kettu on tekoäly ja voi erehtyä. Sitovat hinnat ja ehdot näet aina sähköyhtiön omalta sivulta."
+          : `Luvut ovat vertailun omia, tarkistettu ${new Date(tarkistettu).toLocaleDateString("fi-FI")}. Sitovat hinnat ja ehdot näet aina sähköyhtiön omalta sivulta. Vapaat kysymykset kirjataan nimettöminä palvelun kehittämiseksi.`}
       </p>
     </div>
   );

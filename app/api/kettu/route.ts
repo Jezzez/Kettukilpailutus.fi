@@ -50,6 +50,26 @@ export const runtime = "nodejs";
 */
 const MODEL = "claude-haiku-5-5";
 
+/*
+  RAJAPINNAN OSOITE ON YMPÄRISTÖMUUTTUJA, EI KOVAKOODATTU.
+
+  Oletus on Anthropicin oma osoite, eikä sitä tarvitse asettaa
+  mihinkään. Kaksi syytä olla silti luettavissa muuttujasta:
+
+  1. Koko ketjun voi testata ilman oikeaa avainta ja ilman että yksikään
+     pyyntö maksaa. Osoite käännetään paikalliseen valepalvelimeen, joka
+     puhuu samaa SSE-muotoa. Juuri näin tämä reitti testattiin
+     13.12.2026, ja testi löysi virheen, joka olisi hukannut osan
+     vastauksesta hiljaa.
+  2. Jos botin eteen joskus laitetaan yhdyskäytävä (kuluseuranta,
+     välimuisti, rate limit), vaihto on yksi ympäristömuuttuja eikä
+     koodimuutos.
+
+  Älä aseta tätä Verceliin ilman syytä. Väärä osoite tarkoittaa, että
+  kävijöiden kysymykset menevät jonnekin muualle kuin Anthropicille.
+*/
+const API_URL = (process.env.ANTHROPIC_BASE_URL ?? "https://api.anthropic.com").replace(/\/$/, "");
+
 /** Kattoja, jotka pitävät yhden keskustelun hinnan ennustettavana. */
 const MAX_MESSAGE_CHARS = 600;
 const MAX_TURNS = 16;
@@ -124,8 +144,12 @@ export async function POST(req: Request) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
 
   if (!apiKey) {
+    /* Kavijalle ystavallinen, kehittajalle tasmallinen. Kavijaa ei
+       kiinnosta ymparistomuuttuja, mutta lokista on nahtava heti miksi
+       botti vaikenee. */
+    console.error("Kettu: ANTHROPIC_API_KEY puuttuu, botti ei vastaa.");
     return NextResponse.json(
-      { error: "Kettu nukkuu juuri nyt. Avainta ei ole asetettu." },
+      { error: "Kettu ei ole juuri nyt paikalla. Kokeile hetken päästä uudelleen." },
       { status: 503 }
     );
   }
@@ -165,7 +189,7 @@ export async function POST(req: Request) {
 
   let upstream: Response;
   try {
-    upstream = await fetch("https://api.anthropic.com/v1/messages", {
+    upstream = await fetch(API_URL + "/v1/messages", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -227,29 +251,55 @@ export async function POST(req: Request) {
   let puskuri = "";
 
   const stream = new ReadableStream<Uint8Array>({
+    /*
+      JOKAISEN PULLIN ON JOKO LÄHETETTÄVÄ JOTAIN TAI SULJETTAVA VIRTA.
+      TÄMÄ EI OLE TYYLIASIA. ÄLÄ POISTA SILMUKKAA.
+
+      `pull` kutsutaan uudelleen vasta kun virrasta on luettu jotain.
+      Jos se palaa lähettämättä mitään, sitä EI kutsuta toista kertaa ja
+      koko vastaus jää ikuisesti roikkumaan.
+
+      Juuri niin kävi. Anthropicin virran ENSIMMÄINEN tapahtuma on
+      `message_start`, jossa ei ole tekstiä. Ensimmäinen pull siis luki
+      sen, ei lähettänyt mitään ja palasi, eikä toista kutsua tullut.
+      Botti ei vastannut kertaakaan, eikä mikään kaatunut: reitti
+      palautti 200 ja selain odotti, kunnes yhteys katkesi. Virhe löytyi
+      vasta kun koko ketju ajettiin paikallista valepalvelinta vastaan
+      13.12.2026 (ks. API_URL-kommentti). Tyyppitarkistus ei olisi
+      löytänyt tätä koskaan.
+
+      Silmukka lukee niin monta palaa kuin tarvitaan, kunnes jotain
+      tekstiä löytyy tai lähde loppuu.
+    */
     async pull(controller) {
-      const { done, value } = await reader.read();
-      if (done) {
-        controller.close();
-        return;
-      }
-
-      puskuri += decoder.decode(value, { stream: true });
-      const rivit = puskuri.split("\n");
-      puskuri = rivit.pop() ?? "";
-
-      for (const line of rivit) {
-        if (!line.startsWith("data:")) continue;
-        const payload = line.slice(5).trim();
-        if (!payload || payload === "[DONE]") continue;
-        try {
-          const event = JSON.parse(payload);
-          if (event.type === "content_block_delta" && event.delta?.type === "text_delta") {
-            controller.enqueue(encoder.encode(event.delta.text as string));
-          }
-        } catch {
-          /* Tuntematon tapahtumamuoto. Ohitetaan, ei kaadeta virtaa. */
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) {
+          controller.close();
+          return;
         }
+
+        puskuri += decoder.decode(value, { stream: true });
+        const rivit = puskuri.split("\n");
+        puskuri = rivit.pop() ?? "";
+
+        let lahetetty = false;
+        for (const line of rivit) {
+          if (!line.startsWith("data:")) continue;
+          const payload = line.slice(5).trim();
+          if (!payload || payload === "[DONE]") continue;
+          try {
+            const event = JSON.parse(payload);
+            if (event.type === "content_block_delta" && event.delta?.type === "text_delta") {
+              controller.enqueue(encoder.encode(event.delta.text as string));
+              lahetetty = true;
+            }
+          } catch {
+            /* Tuntematon tapahtumamuoto. Ohitetaan, ei kaadeta virtaa. */
+          }
+        }
+
+        if (lahetetty) return;
       }
     },
     cancel() {
