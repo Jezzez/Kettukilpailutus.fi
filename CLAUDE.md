@@ -152,34 +152,54 @@ Täydet tokenit, apuluokat ja perustelut: `DESIGN.md`.
 
 ## Sähkösivun CRO-logiikka — älä poista näitä
 
-0. **Sopimukset näkyvät heti, ilman kyselyä (Jessen päätös 13.12.2026).**
-   `gated` on nyt kiinteästi epätosi `ElectricityExperience`issa, eli
-   tuloslista on sivun HTML:ssä oletuskulutuksella 5 000 kWh. Laskuri on
-   listan yläpuolella ja luvut päivittyvät heti kun kävijä valitsee
-   asumismuodon.
+0. **"Näytä sopimukset" -nappi paljastaa listan, mutta lista on aina
+   sivun HTML:ssä (Jessen päätös 21.12.2026).**
 
-   **Tämä kumoaa 16.8.2026 tehdyn päätöksen**, jonka mukaan sopimuksia ei
-   näytetä ennen kyselyä. Älä palauta porttia ilman Jessen pyyntöä, mutta
-   älä myöskään oleta että se on lopullisesti poissa: päätös on kääntynyt
-   kerran. Kyselyn koodi (`wizard`, `submitQuiz`, latausnäkymä) on jätetty
-   paikalleen juuri siksi, ja portin palauttaminen on yhden rivin muutos.
-   Molempien suuntien perustelut ovat `gated`-vakion kommentissa.
+   Asumismuoto on tyhjä sivun auetessa. Laskurin alla on nappi, joka on
+   harmaa kunnes asumismuoto on valittu. Painettuna se paljastaa koko
+   sivun alaosan (tuloslista, läpinäkyvyysosio, FAQ) ja vierittää
+   sinne. Painamisen jälkeen tekstiksi vaihtuu "Päivitä sopimukset",
+   koska kulutusta ja nykyistä hintaa saa yhä säätää.
 
-   **Tiedostettu hinta:** 5 000 kWh ei ole useimman kävijän kulutus, joten
-   ensivaikutelman euroluku on useimmille väärä kunnes hän koskee
-   laskuriin. Siksi jokaisessa kortissa lukee "laskettu kulutuksellasi"
-   eikä lukua esitetä absoluuttisena.
+   Tilamuuttuja on `nayta`, ja osio piilotetaan `hidden`-luokalla.
 
-   **Mitä tämä korjasi:** portin takana oleva sisältö ei ollut sivun
-   HTML:ssä, joten Googlebot ei nähnyt `/sahkosopimukset`-sivulta yhtään
-   sopimusta. Nyt näkee. Aihesivut `/sahkosopimukset/[topic]` ja 25
-   sopimussivua ovat yhä omat hakukonesisältönsä, eikä niille saa lisätä
-   porttia.
+   **`hidden`-LUOKKA EIKÄ EHTOLAUSE. TÄMÄ ON KOKO RATKAISUN YDIN.**
+   `{nayta && ...}` poistaisi sopimukset sivun HTML:stä, ja juuri
+   siitä syystä kyselyportti purettiin 13.12.2026: Googlebot ei
+   nähnyt päävertikaalin sivulta yhtään sopimusta. `display: none`
+   jättää sisällön palvelimen lähettämään HTML:ään, eli hakukone
+   lukee sen. Jos muutat tämän ehtolauseeksi, teet saman virheen
+   kolmannen kerran.
 
-   Cloaking — sisällön renderöinti robotille ja piilottaminen kävijältä —
-   ei ole vaihtoehto missään muodossa.
+   **Miksi tämä ei ole cloakingia.** HTML on sama robotille ja
+   kävijälle, ja kävijä saa listan näkyviin yhdellä painalluksella.
+   Kiellettyä on näyttää robotille eri sisältöä kuin kävijälle, eikä
+   tässä tehdä niin. Avattavan lohkon takana oleva sisältö on
+   hakukoneelle tavallista ja sallittua.
 
-1. **Laskuri on heron sisällä** — työkalu ennen myyntipuhetta
+   **Päätös on kääntynyt kolmesti**: portti 16.8.2026, portti pois
+   13.12.2026, paljastusnappi 21.12.2026. Kyselyn koodi (`wizard`,
+   `submitQuiz`, latausnäkymä, `gated`) on yhä paikallaan eikä sitä
+   kannata poistaa.
+
+   **Ei latausanimaatiota.** Lista on jo sivulla, joten mitään ei
+   haeta mistään. Keinotekoinen odotus tässä kohdassa olisi pelkkä
+   este matkalla ostonappiin.
+
+   **Mobiilin kelluva palkki** (`EnergyStickyBar`) on ehtolauseen
+   takana eikä `hidden`-luokalla. Se on puhdasta käyttöliittymää eikä
+   indeksoitavaa sisältöä, eikä se saa mainostaa sopimusta jota
+   kävijä ei vielä näe.
+
+   **Aihesivut ja sopimussivut** (`withHero` epätosi) eivät saa
+   nappia: niillä ei ole laskuria, ja lista on niillä aina näkyvissä.
+
+1. **Laskuri on heron sisällä** — työkalu ennen myyntipuhetta.
+   Heron mobiilinapissa luki "Aloita kysely – neljä kysymystä", mikä
+   oli jäänyt vanhasta kyselystä eikä pitänyt enää paikkaansa.
+   21.12.2026 se on **"Laske oma hintasi"**: se kertoo mitä
+   laskurissa tapahtuu eikä lupaa sopimuslistaa, jonka laskurin alla
+   oleva oma nappi vasta avaa.
 2. **Asumismuoto → kWh** → jokainen hinta on henkilökohtainen euromäärä, ei c/kWh
 3. **Vapaaehtoinen "nykyinen hintani"** → säästö lasketaan omaan sopimukseen,
    ei listan kalleimpaan
@@ -424,7 +444,21 @@ sivulle jää kelluvaa nappia. Suostumuksen voi silti perua alatunnisteen
 avata ikkuna — peruuttamisen on oltava yhtä helppoa kuin antamisen
 (GDPR 7 art. 3).
 
-## Kettu-botti — alakulman avustaja
+## Kettu-botti — IRROTETTU SIVUSTOLTA 21.12.2026
+
+**Kupla ei ole enää käytössä.** Jesse pyysi poistamaan sen sivulta
+mutta pitämään tiedot tallessa, joten `app/layout.tsx`:stä on
+poistettu vain kytkentä. Kaikki tiedostot ovat ennallaan ja
+toimintakuntoisia, ja tämä osio on se muisti: **älä poista tätä
+lukua, vaikka kuplaa ei näy sivustolla.**
+
+Palauttaminen on kaksi riviä, ja ohje on `app/layout.tsx`:n
+kommentissa siinä kohdassa, jossa mountti oli. `/api/kettu` jäi
+pystyyn eikä haittaa: reitti ei tee mitään ennen kuin joku kutsuu
+sitä, eikä sitä nyt kutsu kukaan.
+
+Kaikki alla oleva kuvaa sitä, miten kupla toimi ja miksi, siltä
+varalta että se palautetaan.
 
 Lisätty 13.12.2026 Jessen pyynnöstä, esikuvana Hehkun "Hehkuttaja".
 Viisi tiedostoa: `lib/kettu-ohjattu.ts` (luvut ohjattuun tilaan),

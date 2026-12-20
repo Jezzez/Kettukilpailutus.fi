@@ -6,8 +6,6 @@ import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
-import KettuChat from "@/components/KettuChat";
-import { kettuLuvut } from "@/lib/kettu-ohjattu";
 import { GA_CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { OG_IMAGE, SITE } from "@/lib/data";
 import "./globals.css";
@@ -188,35 +186,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <CookieConsent />
         {/*
-          KETTU-KUPLA.
+          KETTU-KUPLA ON IRROTETTU SIVUSTOLTA 21.12.2026 (Jessen pyyntö
+          "poista kettu chatti sivulta mutta pidä tiedot siitä muistissa").
 
-          Juurilayoutissa eikä sähkösivulla, koska kysymys sähkön
-          hinnasta herää myös blogiartikkelissa ja sopimussivulla, eli
-          juuri siellä mistä kävijä muuten poistuisi Googleen.
-          Komponentti piilottaa itsensä, kunnes evästevalinta on tehty,
-          ja renderoi itsensä portaalilla suoraan bodyyn.
+          MITÄÄN EI OLE POISTETTU, VAIN KYTKENTÄ. Tiedostot ovat
+          tallessa ja toimintakuntoisia:
 
-          HUOM: vaatii `ANTHROPIC_API_KEY`-ympäristömuuttujan. Ilman
-          sitä kupla näkyy mutta kertoo kävijälle, ettei Kettu vastaa.
-          Ks. app/api/kettu/route.ts.
+            components/KettuChat.tsx      kupla, kolme tilaa
+            lib/kettu-puu.ts              ohjatut vastaukset
+            lib/kettu-ohjattu.ts          luvut electricity.jsonista
+            lib/kettu-context.ts          kielimallin tietopohja
+            app/api/kettu/route.ts        rajapinta ja kehote
+
+          Perustelut, mitatut luvut ja kaikki päätökset ovat
+          `CLAUDE.md`:n Kettu-osiossa, eikä sitä osiota saa poistaa:
+          se on ainoa paikka, jossa lukee miksi kupla rakennettiin
+          niin kuin rakennettiin.
+
+          PALAUTTAMINEN ON KAKSI RIVIÄ: tuo `KettuChat` ja
+          `kettuLuvut` uudelleen, ja laita tähän
+
+            <KettuChat luvut={kettuLuvut()} tekoaly={Boolean(process.env.ANTHROPIC_API_KEY)} />
+
+          `/api/kettu` jää pystyyn eikä se haittaa: reitti ei tee
+          mitään ennen kuin joku kutsuu sitä, eikä sitä nyt kutsu
+          kukaan.
         */}
-        <KettuChat
-          luvut={kettuLuvut()}
-          /*
-            KIELIMALLI KYTKEYTYY AVAIMESTA, EI ERILLISESTÄ KYTKIMESTÄ.
-
-            Ilman `ANTHROPIC_API_KEY`:tä Kettu on ohjattu: valmiit
-            kysymykset, valmiit vastaukset, oikeat luvut datasta. Avain
-            Verceliin ja seuraava julkaisu, niin sama kupla alkaa
-            vastata vapaisiin kysymyksiin.
-
-            Erillinen kytkin olisi toinen totuus samasta asiasta, ja
-            kahdesta totuudesta toinen unohtuu aina väärään asentoon:
-            avain olisi paikallaan mutta kytkin pois, tai pahemmin
-            toisin päin, jolloin kupla lupaisi vastata eikä vastaisi.
-          */
-          tekoaly={Boolean(process.env.ANTHROPIC_API_KEY)}
-        />
         {/*
           VERCEL WEB ANALYTICS.
 

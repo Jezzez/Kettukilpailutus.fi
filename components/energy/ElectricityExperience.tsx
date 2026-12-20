@@ -339,12 +339,44 @@ export default function ElectricityExperience({
   const [kwh, setKwh] = useState(initialKwh);
   /** Tosi heti kun kulutus on kirjoitettu käsin — ks. `kwhBlockEl`. */
   const [kwhTouched, setKwhTouched] = useState(false);
-  const [dwelling, setDwelling] = useState<string | null>(
-    /* Portin takana asumismuoto EI ole valmiiksi valittuna: valmiiksi
-       täytetty ensimmäinen kysymys tekee kyselystä muodollisuuden, eikä
-       tuloslistan luku ole silloin käyttäjän omaa. */
-    gated ? null : DWELLINGS.find((d) => d.kwh === initialKwh)?.key ?? null
-  );
+  /*
+    ASUMISMUOTO ON AINA TYHJÄ ALUSSA (Jessen päätös 21.12.2026).
+
+    Tässä oli aiemmin valmiiksi valittuna se asumismuoto, jonka
+    kulutus vastasi `initialKwh`-oletusta. Valmiiksi täytetty
+    ensimmäinen kenttä tekee laskurista muodollisuuden: kävijä näkee
+    euroluvun, joka ei ole hänen omansa, eikä hänellä ole syytä
+    koskea mihinkään.
+
+    Nyt valinta on pakko tehdä, ja vasta se avaa sopimuslistan
+    (ks. `nayta`). Tuloslistan luku on siis aina kävijän omalla
+    kulutuksella laskettu.
+  */
+  const [dwelling, setDwelling] = useState<string | null>(null);
+
+  /*
+    ONKO SOPIMUSLISTA PALJASTETTU.
+
+    Jessen pyyntö 21.12.2026: laskurin alle oranssi nappi "Näytä
+    sopimukset", ja sitä ennen listaa ei näytetä. Nappi on harmaa
+    kunnes asumismuoto on valittu.
+
+    LISTA ON SILTI AINA SIVUN HTML:SSÄ. Tämä on koko ratkaisun ydin
+    ja syy siihen, miksi tässä on `hidden`-luokka eikä ehtolause.
+    13.12.2026 purettiin kyselyportti nimenomaan siksi, että portin
+    takana oleva sisältö ei ollut HTML:ssä eikä Googlebot nähnyt
+    `/sahkosopimukset`-sivulta yhtään sopimusta. Jos muutat tämän
+    muotoon `{nayta && ...}`, teet saman virheen uudelleen.
+
+    Avattavan lohkon takana oleva sisältö on hakukoneelle sallittua
+    ja tavallista; kielletty tapa olisi näyttää robotille eri
+    sisältöä kuin kävijälle. Tässä HTML on sama molemmille, ja
+    kävijä saa listan näkyviin yhdellä painalluksella.
+  */
+  const [nayta, setNayta] = useState(false);
+  /** Pyyntö vierittää tuloksiin. Nollataan heti vierityksen jälkeen,
+   *  jotta kulutuksen säätäminen ei vieritä sivua uudelleen. */
+  const [vierita, setVierita] = useState(false);
   const [type, setType] = useState<"spot" | "fixed" | "open" | null>(initialType);
   const [greenOnly, setGreenOnly] = useState(false);
 
@@ -1504,6 +1536,35 @@ export default function ElectricityExperience({
 
   const activeStep = STEPS_Q[step - 1];
 
+  /*
+    NAPIN PAINALLUS: PALJASTA LISTA JA VIERITÄ SINNE.
+
+    Ei ajastinta eikä latausnäkymää. Lista on jo sivulla, joten
+    ainoa tehtävä on tehdä siitä näkyvä ja viedä katse sinne.
+
+    VIERITYS ON OMASSA EFEKTISSÄÄN, EI TÄSSÄ. Kohde on `display:
+    none` siihen asti kun `nayta` muuttuu todeksi, ja piilotetun
+    elementin sijainti sivulla on nolla. Jos vieritys tehtäisiin
+    tässä tai `requestAnimationFrame`issa, se voisi ajoittua ennen
+    kuin React on ehtinyt päivittää DOMin, ja sivu hyppäisi
+    yläreunaan. Efekti ajetaan vasta kun muutos on DOMissa.
+  */
+  const naytaSopimukset = () => {
+    if (!dwelling) return;
+    if (!nayta) markQuizCompleted();
+    setNayta(true);
+    setVierita(true);
+  };
+
+  useEffect(() => {
+    if (!vierita || !nayta) return;
+    setVierita(false);
+    resultsTopRef.current?.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "start",
+    });
+  }, [vierita, nayta, reduce]);
+
   const submitQuiz = () => {
     if (loadingResults) return;
     markQuizStarted();
@@ -1755,6 +1816,45 @@ export default function ElectricityExperience({
       <div className="mt-4">{dwellingBlock}</div>
       <div className="mt-4 border-t border-line pt-4">{kwhBlockEl(true)}</div>
       <div className="mt-4 border-t border-line pt-4">{currentBlockEl(false)}</div>
+
+      {/*
+        "NÄYTÄ SOPIMUKSET" (Jessen pyyntö 21.12.2026).
+
+        Nappi on harmaa kunnes asumismuoto on valittu. Harmaa eikä
+        piilotettu: piilossa oleva nappi ei kerro mitä seuraavaksi
+        pitäisi tehdä, harmaa kertoo sekä sen että syyn.
+
+        SE EI KATOA PAINETTUNA. Painamisen jälkeen tekstiksi vaihtuu
+        "Päivitä sopimukset", koska kävijä saa yhä säätää kulutusta ja
+        nykyistä hintaansa. Katoava nappi jättäisi laskurin tilaan,
+        jossa säätäminen ei näytä tekevän mitään.
+
+        ÄLÄ LISÄÄ TÄHÄN LATAUSANIMAATIOTA. Lista on jo sivulla, eli
+        mitään ei haeta mistään, ja keinotekoinen odotus tässä
+        kohdassa olisi pelkkä este matkalla ostonappiin.
+      */}
+      <button
+        type="button"
+        onClick={naytaSopimukset}
+        disabled={!dwelling}
+        aria-disabled={!dwelling}
+        className={`mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-display text-[15.5px] font-bold transition-colors ${
+          dwelling
+            ? "btn-ember press text-onEmber"
+            : "cursor-not-allowed border border-line bg-mist text-ink/40"
+        }`}
+      >
+        {nayta ? "Päivitä sopimukset" : "Näytä sopimukset"}
+        {dwelling && <TrendingDown size={16} aria-hidden />}
+      </button>
+
+      {/* Syy harmaalle napille sanotaan ääneen. Harmaa nappi ilman
+          selitystä luetaan rikkinäiseksi. */}
+      {!dwelling && (
+        <p className="mt-2 text-center text-[12.5px] text-ink/55">
+          Valitse ensin asumismuoto, niin lasken hinnat sinun kulutuksellasi.
+        </p>
+      )}
     </>
   );
 
@@ -2090,7 +2190,7 @@ export default function ElectricityExperience({
                     onClick={markQuizStarted}
                     className="btn-ember inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-display text-[15.5px] font-bold text-onEmber md:hidden"
                   >
-                    Aloita kysely – neljä kysymystä
+                    Laske oma hintasi
                     <TrendingDown size={16} aria-hidden />
                   </a>
                   {/*
@@ -2342,8 +2442,33 @@ export default function ElectricityExperience({
         </section>
       )}
 
+      {/*
+        TULOSLISTA ON AINA SIVUN HTML:SSÄ, MUTTA PIILOSSA KUNNES
+        "NÄYTÄ SOPIMUKSET" ON PAINETTU (Jessen päätös 21.12.2026).
+
+        `hidden`-luokka EIKÄ ehtolause. Tämä on tärkein yksittäinen
+        rivi koko muutoksessa: ehtolause poistaisi sopimukset sivun
+        HTML:stä, ja juuri siitä syystä kyselyportti purettiin
+        13.12.2026. Googlebot ei silloin nähnyt päävertikaalin
+        sivulta yhtään sopimusta.
+
+        `hidden` on `display: none`, eli sisältö on palvelimen
+        lähettämässä HTML:ssä ja hakukone lukee sen. Avattavan lohkon
+        takana oleva sisältö on sallittua. Kiellettyä olisi lähettää
+        robotille eri sisältöä kuin kävijälle, eikä tässä tehdä niin:
+        HTML on sama, ja kävijä saa listan näkyviin yhdellä
+        painalluksella.
+
+        Aihesivuilla ja sopimussivuilla (`withHero` epätosi) ei ole
+        laskuria eikä nappia, joten siellä lista on aina näkyvissä.
+      */}
       {showResults && (
-      <section ref={resultsTopRef} className={`theme-light scroll-mt-20 bg-paper ${withHero ? "pt-14" : "pt-10"}`}>
+      <section
+        ref={resultsTopRef}
+        className={`theme-light scroll-mt-20 bg-paper ${withHero ? "pt-14" : "pt-10"} ${
+          withHero && !nayta ? "hidden" : ""
+        }`}
+      >
         <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           {/*
             "ÄLÄ VAIHDA" — SIVUN AINOA JÄLJELLE JÄÄVÄ YLÄLAATIKKO.
@@ -3126,7 +3251,14 @@ export default function ElectricityExperience({
         vertailun ajan. Sen on vietava siihen sopimukseen, jonka sivu on
         perustellut.
       */}
-      {showResults && <EnergyStickyBar plan={recommendedPlan} kwh={kwh} anchor={resultsRef} />}
+      {/* Mobiilin kelluva palkki seuraa listaa: se ei saa näkyä ennen
+          kuin lista on paljastettu, koska se mainostaisi sopimusta,
+          jota kävijä ei vielä näe. Toisin kuin lista itse, tämä saa
+          olla ehtolauseen takana: palkki on puhdasta käyttöliittymää
+          eikä hakukoneelle indeksoitavaa sisältöä. */}
+      {showResults && (!withHero || nayta) && (
+        <EnergyStickyBar plan={recommendedPlan} kwh={kwh} anchor={resultsRef} />
+      )}
     </>
   );
 }
