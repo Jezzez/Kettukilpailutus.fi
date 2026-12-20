@@ -129,46 +129,50 @@ export default function HomeHero() {
         on hahmon oma eikä rajaus. Siksi se voidaan ankkuroida suoraan
         vyön alalaitaan ilman että mikään näyttää katkaistulta.
       */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-[82%] overflow-hidden lg:inset-y-auto lg:bottom-0 lg:right-[3%] lg:w-[31%] lg:max-w-[400px] lg:overflow-visible"
-      >
-        <Image
-          src="/kettu-hub-hero.webp"
-          alt=""
-          width={910}
-          height={1492}
-          priority
-          className="absolute bottom-0 right-[-8%] h-[84%] w-auto max-w-none object-contain opacity-[0.30] [-webkit-mask-image:linear-gradient(to_left,#000_58%,transparent_100%)] [mask-image:linear-gradient(to_left,#000_58%,transparent_100%)] lg:relative lg:right-auto lg:h-auto lg:w-full lg:opacity-100 lg:[-webkit-mask-image:none] lg:[mask-image:none]"
-        />
-      </div>
+
 
       {/*
-        KERROS 3 — LUETTAVUUSVERHO, VAIN KAPEALLA RUUDULLA.
+        LUETTAVUUSVERHO ON POISTETTU KOKONAAN (Jessen päätös 18.12.2026).
 
-        Tämä on se kerros, joka teki vanhasta herosta tunkkaisen, ja siksi
-        se on nyt kolmella tavalla rajattu: se on olemassa vain alle
-        `lg`-koon (missä hahmo ja teksti ovat päällekkäin), se kulkee
-        vasemmalta oikealle (ei koko pinnan yli), ja se haipuu kokonaan
-        läpinäkyväksi jo 78 prosentin kohdalla. Vyön oikea reuna jää siis
-        puhtaaksi oranssiksi.
+        Tässä oli ruskea liukuväri kapean ruudun yli, jotta teksti luki
+        30 prosentin peitolla olevan maskotin päällä. Se oli sama kerros,
+        jonka tämän tiedoston alkukommentti nimeää "tunkkaiseksi", ja se
+        oli jäänyt mobiiliin vaikka työpöydältä se poistettiin jo
+        19.9.2026.
 
-        Sävy on vyön oma tumma pää (#8E3206), ei uusi väri.
+        SE EI OLLUT SÄÄDETTÄVISSÄ VAAN POISTETTAVISSA, ja täsmälleen
+        samasta syystä kuin viimeksi: verhoa tarvitaan vain silloin, kun
+        teksti ja maskotti ovat päällekkäin. Nyt ne eivät ole. Kettu on
+        omassa sarakkeessaan ruudukossa, joten mitään väliin laitettavaa
+        kerrosta ei tarvita, eikä maskottia tarvitse haalentaa haamuksi.
 
-        ÄLÄ PALAUTA TÄTÄ `lg`-KOKOON. Siellä sitä ei tarvita mihinkään, ja
-        juuri siellä se söi eniten: leveä ruutu on iso pinta-ala, ja koko
-        pinnan yli vedetty ruskea on iso määrä ruskeaa.
+        ÄLÄ PALAUTA TÄTÄ. Jos jokin elementti joskus siirtyy Ketun
+        päälle, siirrä elementti, älä lisää verhoa takaisin.
       */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-[2] lg:hidden"
-        style={{
-          backgroundImage:
-            "linear-gradient(100deg, #8E3206 0%, rgba(142,50,6,0.86) 34%, rgba(142,50,6,0.42) 60%, rgba(142,50,6,0) 78%)",
-        }}
-      />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:py-24">
+      {/*
+        RUUDUKKO, EI PINO. KOLME SOLUA, KAKSI ERI SOMMITELMAA.
+
+        Jessen pyyntö 18.12.2026: hub-heron pitää tuntua mobiilissa
+        samalta kuin sähkösivun hero työpöydällä. Sähkösivun hero on
+        teksti vasemmalla, Kettu oikealla, molemmat täysinä. Sama
+        sommitelma skaalattuna puhelimeen on juuri tämä ruudukko.
+
+        Mobiili: otsikkolohko sarakkeessa 1, Kettu sarakkeessa 2 sen
+        vieressä, ja palvelurivit omalla rivillään molempien alla
+        TÄYDELLÄ LEVEYDELLÄ.
+
+        `lg`: Kettu irtoaa ruudukosta absoluuttiseksi oikeaan
+        alakulmaan kuten ennenkin, eli työpöytänäkymä pysyy entisellään.
+
+        MIKSI RUUDUKKO EIKÄ FLEX. Palvelurivit eivät saa kaventua: tämän
+        tiedoston alkukommentti kertoo, että kolmen sarakkeen versio
+        epäonnistui juuri siksi, ja CLAUDE.md toistaa saman. Flexissä
+        rivit olisivat samassa sarakkeessa otsikon kanssa ja kutistuisivat
+        Ketun verran. Ruudukossa ne saavat oman rivinsä, joka ulottuu
+        molempien sarakkeiden yli.
+      */}
+      <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 px-4 pb-20 pt-10 sm:gap-x-6 sm:px-6 sm:pt-14 lg:block lg:py-24">
         {/*
           TEKSTIPALSTA ON VASEMMALLA JA VASEMPAAN TASATTU.
 
@@ -183,7 +187,7 @@ export default function HomeHero() {
           `max-w-[36rem]` on sama luku kuin palveluriveillä ennen tätä
           muutosta, eli yksikään rivi ei kaventunut.
         */}
-        <div className="max-w-[36rem]">
+        <div className="col-start-1 row-start-1 min-w-0 lg:max-w-[36rem]">
           <Reveal>
             {/*
               PIKKUOTSIKKO KERTOO ENSIMMÄISELLÄ SEKUNNILLA MIKÄ SIVUSTO
@@ -191,24 +195,43 @@ export default function HomeHero() {
               sen perusteella kävijä ei tiedä tulleensa
               kilpailutuspalveluun. Hakutuloksesta saapuva näkee tämän
               ennen kuin lukee yhtään lausetta.
+
+              PALAUTETTU 18.12.2026. Tässä oli tyhjä kohta: silmäkulma
+              oli poistettu mutta sen perustelu jätetty. Sama slogan on
+              sähkösivun heron silmäkulmassa, ja kun molemmissa lukee
+              sama rivi samassa kohdassa, sivut luetaan saman sivuston
+              kahdeksi sivuksi eikä kahdeksi sivustoksi. Juuri sitä
+              Jesse pyysi.
             */}
-           
+            {/* Koko ja kirjainväli ovat mobiilissa pienemmät, koska
+                sarake on Ketun vieressä noin 214 px leveä: 10,5 px:llä
+                ja 0,17em:llä rivi on 220 px ja katkeaa kahdeksi.
+                Kaksiriviseksi katkennut silmäkulma lukee otsikon
+                ensimmäiseksi riviksi, ei silmäkulmaksi. */}
+            <p className="font-display text-[9.5px] font-extrabold uppercase leading-none tracking-[0.14em] text-goldInk sm:text-[11.5px] sm:tracking-[0.18em]">
+              Ketuttaako maksaa liikaa?
+            </p>
 
             {/*
               OTSIKON LEVEYS RAJATAAN OTSIKOSSA, EI KÄÄREESSÄ. `ch`-yksikkö
               laskee vanhemman fonttikoon mukaan, joten kääreessä se
               laskettaisiin leipätekstistä ja koko palsta kutistuisi.
 
-              KULTAINEN LIUKUVÄRI VAIN LOPPUOSASSA, eli koko palvelun
-              lupauksen ytimessä. Liukuväri kulkee kermasta kultaan, joten
-              sana pysyy luettavana myös silloin kun selain ei osaa leikata
-              väriä tekstiin: silloin se piirtyy kermana.
+              KOROSTUS ON KIINTEÄ KULTA, EI LIUKUVÄRI (Jessen valinta
+              18.12.2026). Tässä kulki kermasta kultaan liukuva väri
+              tekstin sisällä. Se oli koko otsikon ainoa ongelma: se
+              näyttää siltä kuin sana haalistuisi pois kesken lauseen,
+              ja juuri se ele luetaan halvaksi. Perustelut ja hylätyt
+              vaihtoehdot ovat `.font-hero-tight`-kommentissa
+              globals.css:ssä.
+
+              KOKO PIENENEE MOBIILISSA 3 rem:stä 2,3 rem:iin, koska
+              otsikko jakaa rivin Ketun kanssa. `sm`-koosta ylöspäin
+              kasvu jatkuu entiseen 5,2 rem:iin asti, eli työpöydällä
+              mikään ei pienene.
             */}
-            <h1 className="mt-6 max-w-[11ch] font-hero text-[clamp(3rem,11vw,5.2rem)] leading-[0.9] text-onEmber sm:max-w-[13ch]">
-              Kettu on{" "}
-              <span className="bg-gradient-to-br from-cream via-cream to-gold bg-clip-text text-transparent">
-                sinun puolellasi.
-              </span>
+            <h1 className="font-hero font-hero-tight mt-4 max-w-[11ch] text-[clamp(2.3rem,8.4vw,5.2rem)] leading-[0.95] text-onEmber sm:mt-6 sm:max-w-[13ch] sm:leading-[0.9]">
+              Kettu on <em className="text-goldInk">sinun puolellasi.</em>
             </h1>
 
             {/*
@@ -223,7 +246,7 @@ export default function HomeHero() {
               hiusviiva merkitsee paneelien yläreunan kohdissa, joissa
               lukee faktaa.
             */}
-            <span aria-hidden className="mt-6 block h-[3px] w-12 rounded-full bg-gold" />
+            <span aria-hidden className="mt-4 block h-[3px] w-10 rounded-full bg-gold sm:mt-6 sm:w-12" />
 
             {/*
               ALARIVI KERTOO MITÄ TAPAHTUU, EI MITÄ OLEMME.
@@ -241,13 +264,63 @@ export default function HomeHero() {
               joka on KSL 2 luvun mukaan kyettävä näyttämään toteen, ja
               affiliate-ohjelma katkaisee kumppanuuden juuri tällaisesta.
             */}
-            <p className="mt-5 max-w-[34ch] text-[17px] leading-relaxed text-onEmber/85 sm:max-w-[52ch] sm:text-[19px]">
+            <p className="mt-4 max-w-[34ch] text-[14.5px] leading-relaxed text-onEmber/85 sm:mt-5 sm:max-w-[52ch] sm:text-[19px]">
               Sähkösopimukset, lainat ja vakuutukset yhdestä paikasta. Näet
               sähkön vuosihinnan euroina omalla kulutuksellasi, samaan hintaan
               kuin yhtiön omalta sivulta.
             </p>
           </Reveal>
+        </div>
 
+        {/*
+          KERROS 2 — MASKOTTI, TÄYDELLÄ PEITOLLA JOKA KOOSSA.
+
+          Tämä on muutoksen ydin. Aiemmin Kettu oli kapealla ruudulla
+          30 prosentin haamu maskin takana ja ruskean verhon alla, eli
+          brändin ydin oli ensimmäisessä ruudussa tunnistamaton. Nyt
+          hahmo on sarakkeessa 2 otsikon vieressä, täydellä peitolla ja
+          pudotusvarjolla, eikä mikään ole sen päällä.
+
+          PUDOTUSVARJO EI OLE KORISTE. Oranssi hahmo oranssilla vyöllä
+          tarvitsee irtoamiseen jotain, ja vaihtoehtoja oli kaksi:
+          vaalea hehkukehä hahmon takana tai varjo. Hehku kokeiltiin
+          sähkösivun herossa ja hylättiin, koska se luki
+          taustagrafiikkana eikä valona. Varjo on tummanruskea, ei
+          musta: musta varjo oranssilla lukisi likana.
+
+          `lg`-KOOSSA HAHMO IRTOAA RUUDUKOSTA. Siellä sommittelu on
+          ennallaan: absoluuttinen oikea alakulma, jolloin hahmo seisoo
+          vyön pohjalla koko tekstipinon korkuisena. Työpöytänäkymää ei
+          pyydetty muuttamaan.
+
+          YKSI KUVAELEMENTTI, EI KAHTA. Erilliset mobiili- ja
+          työpöytäkuvat tarkoittaisivat kahta `priority`-kuvaa, joista
+          selain lataa molemmat ja näyttää toisen.
+        */}
+        <div
+          aria-hidden
+          className="pointer-events-none col-start-2 row-start-1 w-[132px] self-end sm:w-[190px] lg:absolute lg:bottom-0 lg:right-0 lg:w-[31%] lg:max-w-[400px]"
+        >
+          <Image
+            src="/kettu-hub-hero.webp"
+            alt=""
+            width={910}
+            height={1492}
+            priority
+            className="block h-auto w-full object-contain drop-shadow-[0_20px_32px_rgba(80,28,2,0.55)] lg:drop-shadow-[0_26px_44px_rgba(80,28,2,0.5)]"
+          />
+        </div>
+
+        {/*
+          PALVELURIVIT OMALLA RIVILLÄÄN, MOLEMPIEN SARAKKEIDEN YLI.
+
+          `col-span-2` on tässä se kohta, joka pitää lupauksen: rivit
+          ovat heron ainoa toiminto, eivätkä ne kavennu Ketun takia
+          yhtään. `lg`-koossa Kettu on absoluuttinen eikä vie saraketta,
+          joten rivit palaavat yhteen sarakkeeseen ja `max-w-[36rem]`
+          pitää ne entisen levyisinä.
+        */}
+        <div className="col-span-2 col-start-1 row-start-2 max-w-[36rem] lg:col-span-1">
           {/*
             KOLME RIVIÄ ALLEKKAIN, EI KOLMEA LAATTAA RINNAKKAIN.
 

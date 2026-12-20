@@ -253,6 +253,34 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 }
 .font-hero em { font-style: normal; font-weight: 700; }
 
+/* HERON OTSIKKO: SAMA FONTTI, KIREÄMPI LADONTA.
+
+   Jessen valinta 18.12.2026 ("otsikon fontti ammattimaisemmaksi").
+   Vaihtoehtoina olivat antiikva (Fraunces, Lora) ja tämä. Antiikva
+   hylättiin, koska se oli hylätty tältä sivustolta jo kerran samasta
+   syystä: se lukee kirjakustantamolta eikä kilpailutuspalvelulta
+   (ks. `.font-hero`-kommentti yllä). Kahdesti tehty sama päätös on
+   päätös, ei mielipide.
+
+   Mikä siis muuttui. Ero ammattimaisen ja halvan välillä ei ollut
+   kirjaintyypissä vaan kahdessa muussa asiassa: painossa ja
+   liukuvärissä. Hub-heron otsikossa oli kermasta kultaan kulkeva
+   liukuväri tekstin sisällä, ja juuri se on se yksittäinen ele, joka
+   luetaan halvaksi: se näyttää siltä kuin sana haalistuisi pois.
+   Korostus on nyt kiinteä kulta, ja paino nousee kahdeksaansataan,
+   jolloin otsikko on tiivis lohko eikä leveä rivi.
+
+   OMA LUOKKANSA EIKÄ MUUTOS `.font-hero`:on. `.font-hero` on 34
+   otsikossa 27 tiedostossa. Painon nostaminen siellä muuttaisi koko
+   sivuston kerralla, eikä sitä pyydetty.
+
+   TÄMÄ EI OLE TAILWIND-LUOKKA EIKÄ SITÄ VOI KORVATA SELLAISELLA.
+   `font-extrabold` ei toimi `.font-hero`:n kanssa, koska nämä säännöt
+   ovat tiedostossa `@tailwind utilities` -rivin JÄLKEEN ja voittavat
+   siksi samanpainoisen apuluokan. Siksi paino on täällä. */
+.font-hero-tight { font-weight: 800; letter-spacing: -0.045em; }
+.font-hero-tight em { font-weight: 800; }
+
 :focus-visible {
   outline: 2px solid #E8691B;
   outline-offset: 2px;
@@ -640,6 +668,35 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 @keyframes kettu-esiin {
   from { opacity: 0; transform: translateY(14px) scale(0.98); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- SIIRTYMÄNÄKYMÄ (components/SiirtymaKettu.tsx) ---
+   Peitto tulee esiin pehmeästi eikä leikkaa. Leikkaava koko ruudun
+   peitto luetaan virheeksi tai mainokseksi, ja se on viimeinen
+   vaikutelma minkä kävijä saa ennen kumppanin sivua.
+
+   Liike on lyhyt ja loppuu kokonaan. Liikeherkälle kävijälle peitto
+   tulee ilman liukua, ja hänen siirtymänsä on muutenkin 700 ms, ks.
+   komponentin kommentti. */
+.siirtyma-esiin { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .siirtyma-esiin { animation: siirtyma-esiin 220ms ease-out 1; }
+  .siirtyma-palkki { animation: siirtyma-palkki linear 1 forwards; }
+}
+
+/* Ilman animaatiotukea palkki on täysi: puolityhjä palkki, joka ei
+   liiku, näyttäisi jumiutuneelta latauksel­ta. */
+.siirtyma-palkki { width: 100%; }
+
+@keyframes siirtyma-esiin {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes siirtyma-palkki {
+  from { width: 0%; }
+  to   { width: 100%; }
 }
 
 ::selection { background: rgba(232, 105, 27, 0.3); }

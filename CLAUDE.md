@@ -64,8 +64,11 @@ JSON-tiedostoissa, joten sivut generoituvat staattisesti.
 ## Sivukartta
 
 ```
-/                            hub: esittelee sähkön ja lainat, ei vertailua
-/sahkosopimukset             sähkövertailu (päävertikaali) — TÄSSÄ ansaitaan
+/                            sähkövertailu — TÄSSÄ ansaitaan
+                             (app/page.tsx vie suoraan sahkosopimukset/page.tsx:ään)
+/etusivu                     hub: esittelee sähkön ja lainat, ei vertailua
+                             murupolkujen "Etusivu" osoittaa tänne, ei juureen
+/sahkosopimukset             sama sivu kuin juuri, omalla osoitteellaan
   /sahkosopimukset/sopimus/[slug]   24 sopimussivua (yksi per näkyvä sopimus)
   /sahkosopimukset/[topic]          4 SEO-laskeutumissivua
 /lainat                      ohjaus Sortterille (ei omaa vertailua)
@@ -88,12 +91,20 @@ kirjoita polkua käsin komponentteihin. Osoite on ehtinyt vaihtua kahdesti
 (`/sahkosopimukset` → `/` → `/sahkosopimukset`), ja joka kerta käsin
 kirjoitetuista poluista osa on jäänyt osoittamaan vanhaan paikkaan.
 
-**Etusivu ei ole sähkösivu.** Juuressa on hub, joka esittelee sähkön ja
-lainat. `isEnergyPath("/")` palauttaa siksi epätoden: muuten navigaation
-aktiivimerkki näyttäisi "Sähkö" valittuna hubilla ja footer tarjoaisi
-siellä sähkölinkkejä muiden palveluiden sijaan. **Älä siirrä vertailua
-takaisin juureen** — kolmas osoitteenvaihto maksaisi enemmän kuin kaksi
-ensimmäistä yhteensä.
+**Juuri ja hub ovat eri sivut, ja tämä kohta oli dokumentissa väärin
+18.12.2026 asti.** Tässä luki, että juuressa on hub. Todellisuudessa
+`app/page.tsx` vie suoraan sähkövertailuun, ja hub on osoitteessa
+`/etusivu`. Tarkista aina `app/page.tsx` ennen kuin uskot tätä
+taulukkoa.
+
+`isEnergyPath("/")` palauttaa epätoden, vaikka juuressa on
+sähkövertailu. Se on tarkoituksellista: muuten navigaation aktiivimerkki
+ja footerin linkit käyttäytyisivät juuressa eri tavalla kuin
+`/sahkosopimukset`-osoitteessa, vaikka sivu on sama.
+
+**Hubille tulee vähän liikennettä.** Sinne pääsee lähinnä murupolun
+"Etusivu"-linkistä ja sitemapista. Jos teet hubille töitä, tiedosta
+että vaikutus kävijämääriin on pieni.
 
 ## Keskeiset tiedostot
 
@@ -196,6 +207,43 @@ Täydet tokenit, apuluokat ja perustelut: `DESIGN.md`.
    poistettiin askelosiosta: se muutti viiden minuutin asian kotitehtäväksi
    juuri ennen kilpailutusnappia. Sama tieto on heron "Vie noin 5 minuuttia"
    -kohdan takana, jonka lukija avaa halutessaan.
+
+## Hub-heron sommittelu (`components/home/HomeHero.tsx`)
+
+**Jessen pyyntö 18.12.2026:** hub-heron pitää tuntua mobiilissa samalta
+kuin sähkösivun hero työpöydällä. Kolme asiaa muuttui.
+
+**Kettu on täydellä peitolla joka koossa.** Aiemmin hahmo oli kapealla
+ruudulla 30 prosentin haamu maskin takana. Maskotti on brändin ydin,
+eikä se saa olla ensimmäisessä ruudussa tunnistamaton. Irtoaminen
+oranssista pohjasta tehdään pudotusvarjolla, ei hehkukehällä: kehä
+kokeiltiin sähkösivun herossa ja se luki taustagrafiikkana.
+
+**Ruskea luettavuusverho on poistettu.** Se oli jäänyt mobiiliin,
+vaikka työpöydältä se poistettiin jo 19.9.2026 samasta syystä. Verhoa
+tarvitaan vain, kun teksti ja maskotti ovat päällekkäin, eivätkä ne
+enää ole. **Älä palauta sitä.** Jos jokin elementti siirtyy Ketun
+päälle, siirrä elementti.
+
+**Sommittelu on ruudukko, ei pino.** Mobiilissa otsikko sarakkeessa 1,
+Kettu sarakkeessa 2, palvelurivit omalla rivillään `col-span-2`:lla
+eli täydellä leveydellä. Rivit eivät saa kaventua Ketun takia: kolmen
+sarakkeen versio epäonnistui jo kerran juuri siihen. `lg`-koossa
+ruudukko puretaan (`lg:block`) ja Kettu on absoluuttinen oikeassa
+alakulmassa kuten ennen, eli työpöytänäkymä on ennallaan.
+
+**Otsikon fontti: `.font-hero-tight`, ei antiikvaa.** Jesse kysyi
+18.12.2026 ammattimaisempaa otsikkofonttia. Fraunces ja Lora
+kokeiltiin ja hylättiin, koska antiikva oli hylätty tältä sivustolta
+jo kerran samasta syystä (ks. `.font-hero`-kommentti globals.css:ssä).
+Ongelma ei ollut kirjaintyyppi vaan kermasta kultaan kulkeva liukuväri
+otsikon sisällä: se näyttää siltä kuin sana haalistuisi pois, ja juuri
+se luetaan halvaksi. Korostus on nyt kiinteä kulta ja paino 800.
+
+Paino on omassa luokassaan eikä `.font-hero`:ssa, koska se on 34
+otsikossa 27 tiedostossa. **`font-extrabold` ei toimi `.font-hero`:n
+kanssa:** nämä säännöt ovat `@tailwind utilities` -rivin jälkeen ja
+voittavat samanpainoisen apuluokan.
 
 ## Blogiohjeistus — koskee jokaista `data/posts.json`-artikkelia
 
@@ -543,6 +591,49 @@ Kielimallitilassa se varaa, että botti voi erehtyä myös oikealla
 datalla. Ohjatussa tilassa Kettu ei ole tekoäly, joten niin ei saa
 sanoa; siinä kerrotaan tarkistuspäivä ja se, että vapaat kysymykset
 kirjataan. Älä poista kumpaakaan riviä.
+
+## Siirtymänäkymä affiliate-klikin kohdalla
+
+**Jessen pyyntö 20.12.2026.** Kun kävijä painaa "Tee sopimus",
+avautuu koko ruudun peitto, jossa Kettu kiertää lampun kiinni. Lamppu
+syttyy 3,2 sekunnin kohdalla, ja siirtymä kumppanille tapahtuu samalla
+hetkellä. Tiedostot: `components/SiirtymaKettu.tsx` (peitto),
+`components/AffiliateButton.tsx` (kytkentä), `components/fox/LampFox.tsx`
+(video, tehty jo 26.10.2026).
+
+**Video oli ennen tätä näkymätön.** Se renderöityi vain kyselyn
+latausnäkymässä, joka vaatii `gated`-muuttujan. Portin purku
+13.12.2026 teki siitä tavoittamattoman, ja sama kävi still-kuvalle
+sähkösivun "Sopimukset avautuvat vastausten jälkeen" -osiossa. Jos
+mietit mihin jokin ketun kuva katosi, tarkista ensin `gated` ja
+`showResults`.
+
+**TÄMÄ ON AINOA KEINOTEKOINEN VIIVE AFFILIATE-KLIKIN KOHDALLA.** Se on
+sivuston kallein yksittäinen sekunti, ja viive on tietoinen valinta.
+Suunta on alaspäin, ei ylöspäin. 3 200 ms ei ole sattumanvarainen:
+lamppu syttyy rajatussa videossa noin 3,16 s kohdalla, ja videon
+viimeiset 2 sekuntia (ketun reaktio) on jätetty pois.
+
+**Mittaa ennen kuin pidennät.** GA4:ssä on `affiliate_click`. Jos
+klikit pysyvät ennallaan mutta kumppanin konversiot laskevat, viive
+syö juuri niitä kävijöitä, jotka olivat jo päättäneet. Silloin tämä
+poistetaan, ei säädetä. Kannattaa myös tarkistaa Adtractionin
+ehdoista, saako klikin ja laskeutumissivun väliin laittaa välisivun.
+
+**Siirtymä on samassa välilehdessä, eikä se ole tyylivalinta.** Nappi
+avasi ennen uuteen välilehteen. Ajastettu `window.open` estyisi
+ponnahdusikkunana, koska se ei enää tapahdu käyttäjän eleen
+yhteydessä, ja video jäisi muutenkin siihen välilehteen jonka kävijä
+jätti. **Tiedostettu hinta:** vertailu ei enää jää auki taustalle.
+
+**Ctrl-, cmd- ja keskipainikeklikki jätetään rauhaan**, koska kävijä on
+silloin pyytänyt uutta välilehteä. `target="_blank"` ja
+`rel="nofollow sponsored"` jäävät linkkiin varareitiksi ja
+hakukonetta varten.
+
+**Yhtiön nimeä ei taivuteta.** Tässä luki ensin "Siirrymme {yhtiö}n
+sivulle". Suomessa se ei toimi: Fortumn, Sähkötytötn. Nimi on
+perusmuodossa omalla rivillään. Älä upota sitä lauseeseen.
 
 ## Keskeneräiset asiat
 
