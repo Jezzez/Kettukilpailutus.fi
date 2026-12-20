@@ -27,19 +27,19 @@ import LampFox from "./fox/LampFox";
   sivuston kalleimmassa yksittäisessä sekunnissa. `CLAUDE.md` sanoo
   kyselyn latausviiveestä, että jokainen sekunti maksaa poistumia, ja
   se oli konversiopolulla ENNEN klikkiä. Tämä on klikin kohdalla.
-  Viive on tietoinen valinta, ei vahinko, ja sen suunta on alaspäin.
 
-  3 200 ms EI OLE SATTUMANVARAINEN. Rajatussa videossa lamppu syttyy
-  noin 3,16 s kohdalla. Sitä lyhyemmällä ajalla kävijä näkee ketun
-  kurkottavan lamppua kohti eikä koskaan tulosta, eli ele jää kesken
-  ja viive on maksettu turhaan. Videon loput 2 sekuntia ovat ketun
-  innostunut reaktio, ja ne on jätetty pois: ne eivät kerro mitään
-  uutta, mutta maksaisivat 2 sekuntia lisää.
+  VIIVE ON KOKO VIDEON MITTA, JESSEN PÄÄTÖS 20.12.2026. Ensimmäinen
+  versio katkaisi siirtymän 3 200 millisekuntiin, eli siihen hetkeen
+  jossa lamppu syttyy, ja jätti ketun innostuneen reaktion pois.
+  Jesse halusi koko videon näkyviin. Suositukseni oli lyhyempi, ja se
+  perustelu on yhä voimassa: kahden sekunnin reaktio ei kerro kävijälle
+  mitään uutta, mutta maksaa kaksi sekuntia juuri siinä kohdassa, jossa
+  sekunti on kallein.
 
-  MITTAA ENNEN KUIN PIDENNÄT. GA4:ssä on `affiliate_click`. Jos klikit
-  pysyvät ennallaan mutta kumppanin konversiot laskevat, viive syö
-  juuri niitä kävijöitä, jotka olivat jo päättäneet. Silloin tämä
-  poistetaan, ei säädetä.
+  MITTAA TÄMÄ. GA4:ssä on `affiliate_click`. Jos klikit pysyvät
+  ennallaan mutta kumppanin konversiot laskevat, viive syö juuri niitä
+  kävijöitä, jotka olivat jo päättäneet. Silloin tämä lyhennetään
+  takaisin 3 200:aan tai poistetaan kokonaan. Suunta on alaspäin.
 
   ======================================================================
   KOLME TEKNISTÄ ASIAA, JOTKA TÄMÄ RATKAISEE
@@ -72,8 +72,12 @@ import LampFox from "./fox/LampFox";
   sellaista, jota ei näytetä.
 */
 
-/** Milloin lamppu syttyy rajatussa videossa. Ks. perustelu yllä. */
-const SIIRTYMA_MS = 3200;
+/*
+  Videon kesto on 5,2 s. Kaksisataa millisekuntia päälle, jotta
+  viimeinen ruutu ehtii näkyviin eikä siirtymä leikkaa sitä pois:
+  juuri sen leikkaamisen takia tämä luku nostettiin.
+*/
+const SIIRTYMA_MS = 5400;
 const SIIRTYMA_MS_REDUCED = 700;
 
 export default function SiirtymaKettu({
@@ -92,20 +96,26 @@ export default function SiirtymaKettu({
   const [kiinnitetty, setKiinnitetty] = useState(false);
   const kesto = reduce ? SIIRTYMA_MS_REDUCED : SIIRTYMA_MS;
   const siirrytty = useRef(false);
-  const ohitaRef = useRef<HTMLAnchorElement>(null);
+  const dialogiRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setKiinnitetty(true), []);
 
   /*
-    KOHDISTUS "SIIRRY HETI" -LINKKIIN.
+    KOHDISTUS ITSE NÄKYMÄÄN, EI OHITUSLINKKIIN.
 
     Peitto on `aria-modal`, eli ruudunlukijalle muu sivu katoaa. Jos
     kohdistus jää sen alle piiloon jääneeseen nappiin, näppäimistöllä
-    tai ruudunlukijalla liikkuva ei tiedä mitä ruudulla tapahtuu eikä
-    löydä ulospääsyä. Linkkiin kohdistaminen kertoo molemmat kerralla.
+    liikkuva ei tiedä mitä ruudulla tapahtuu. Kohdistus säiliöön saa
+    ruudunlukijan lukemaan `aria-label`in, eli kertomaan mitä on
+    käynnissä.
+
+    MIKSI EI OHITUSLINKKIIN: se on nyt `sr-only` ja tulee näkyviin
+    vasta kohdistettuna. Jos siihen kohdistettaisiin heti, linkki
+    välähtäisi ruudulle jokaiselle kävijälle, eli juuri se mitä
+    Jesse pyysi poistamaan.
   */
   useEffect(() => {
-    if (kiinnitetty) ohitaRef.current?.focus();
+    if (kiinnitetty) dialogiRef.current?.focus();
   }, [kiinnitetty]);
 
   /* Vieritys lukkoon: taustalla oleva sivu ei saa liikkua peiton alla. */
@@ -152,10 +162,12 @@ export default function SiirtymaKettu({
       saa jäädä sen päälle keräämään vahinkoklikkejä.
     */
     <div
+      ref={dialogiRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Siirrytään palveluntarjoajan sivulle"
-      className="siirtyma-esiin theme-light fixed inset-0 z-[90] flex flex-col items-center justify-center bg-paper px-6"
+      className="siirtyma-esiin theme-light fixed inset-0 z-[90] flex flex-col items-center justify-center bg-paper px-6 outline-none"
     >
       {/* Videon tausta on käytännössä sivuston `mist`, joten peiton
           pohja on `paper`: kahden vaalean sävyn ero on pienempi kuin
@@ -205,32 +217,50 @@ export default function SiirtymaKettu({
         Jos joskus lisäät tähän tekstiä, pidä se yhdessä rivissä.
       */}
 
-      {/* Palkki kertoo, että odotus on lyhyt ja loppuu itsestään.
-          Tuntematon odotus luetaan jumiutumiseksi. */}
-      <div
-        className="mt-7 h-[3px] w-[min(240px,70vw)] overflow-hidden rounded-full bg-line"
-        role="progressbar"
-        aria-label="Siirtyminen käynnissä"
-      >
-        <span
-          className="siirtyma-palkki block h-full rounded-full bg-accent"
-          style={{ animationDuration: `${kesto}ms` }}
-        />
-      </div>
+      {/*
+        TÄSSÄ OLI ETENEMISPALKKI, JA JESSE POISTI SEN 20.12.2026.
+
+        Palkki kertoi, että odotus on äärellinen ja loppuu itsestään.
+        Se on poissa, eli näkymässä ei ole enää mitään, mikä kertoisi
+        viiveen pituuden. Mainittu riski: 5,4 sekuntia ilman merkkiä
+        etenemisestä voidaan lukea jumiutumiseksi, ja osa kävijöistä
+        painaa "Siirry heti" juuri siksi, eli ei näe videota loppuun.
+
+        Jos palautat sen joskus, animaation kesto on sidottava
+        `kesto`-muuttujaan eikä kirjoitettava CSS:ään: liikeherkän
+        kävijän siirtymä on eri mittainen, ja väärän mittainen palkki
+        on pahempi kuin ei palkkia.
+      */}
 
       {/*
-        OIKEA LINKKI EIKÄ PAINIKE. Jos JavaScript on hajonnut kesken,
-        painike ei tee mitään ja kävijä on umpikujassa. Linkki vie
-        perille selaimen omin voimin.
+        OHITUSLINKKI ON PIILOSSA MUTTA EI POISSA (Jessen päätös
+        20.12.2026: "poista myös toi siirry heti nappi").
+
+        Näkyvä linkki on poistettu. Sitä ei kuitenkaan saa poistaa
+        kokonaan, ja syy on turvallisuus eikä estetiikka:
+
+        Peitto on `fixed inset-0` ja vieritys on lukossa. Jos ajastin
+        ei jostain syystä laukea, kävijällä ei ole ulospääsyä. Esc
+        toimii työpöydällä, mutta puhelimessa ei ole Esc-näppäintä, ja
+        selaimen takaisin-painike veisi pois koko sivustolta. Lisäksi
+        näkymä on `aria-modal`: ilman yhtään kohdistettavaa elementtiä
+        ruudunlukijalla liikkuvalla ei ole mitään mihin siirtyä.
+
+        `sr-only` tarkoittaa, ettei linkkiä näe kukaan hiirellä tai
+        sormella. `focus:not-sr-only` tuo sen esiin vasta kun siihen
+        siirrytään Tab-näppäimellä. Näkymä on siis visuaalisesti
+        tyhjä kuten pyydettiin, eikä kukaan silti jää loukkuun.
+
+        ÄLÄ POISTA TÄTÄ. Jos joku haluaa sen pois, poistetaan silloin
+        myös vierityksen lukko ja `aria-modal`, jotta ansaa ei jää.
       */}
       <a
-        ref={ohitaRef}
         href={url}
         rel="nofollow sponsored noopener"
         onClick={() => {
           siirrytty.current = true;
         }}
-        className="press mt-5 font-display text-[13.5px] font-bold text-accentDark underline underline-offset-4"
+        className="sr-only mt-5 font-display text-[13.5px] font-bold text-accentDark underline underline-offset-4 focus:not-sr-only focus:relative"
       >
         Siirry heti
       </a>

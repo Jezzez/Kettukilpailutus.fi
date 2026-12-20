@@ -595,9 +595,10 @@ kirjataan. Älä poista kumpaakaan riviä.
 ## Siirtymänäkymä affiliate-klikin kohdalla
 
 **Jessen pyyntö 20.12.2026.** Kun kävijä painaa "Tee sopimus",
-avautuu koko ruudun peitto, jossa Kettu kiertää lampun kiinni. Lamppu
-syttyy 3,2 sekunnin kohdalla, ja siirtymä kumppanille tapahtuu samalla
-hetkellä. Tiedostot: `components/SiirtymaKettu.tsx` (peitto),
+avautuu koko ruudun peitto, jossa Kettu kiertää lampun kiinni, lamppu
+syttyy ja kettu innostuu. Koko video katsotaan loppuun, ja siirtymä
+kumppanille tapahtuu 5 400 millisekunnin kohdalla.
+Tiedostot: `components/SiirtymaKettu.tsx` (peitto),
 `components/AffiliateButton.tsx` (kytkentä), `components/fox/LampFox.tsx`
 (video, tehty jo 26.10.2026).
 
@@ -608,17 +609,45 @@ sähkösivun "Sopimukset avautuvat vastausten jälkeen" -osiossa. Jos
 mietit mihin jokin ketun kuva katosi, tarkista ensin `gated` ja
 `showResults`.
 
-**TÄMÄ ON AINOA KEINOTEKOINEN VIIVE AFFILIATE-KLIKIN KOHDALLA.** Se on
-sivuston kallein yksittäinen sekunti, ja viive on tietoinen valinta.
-Suunta on alaspäin, ei ylöspäin. 3 200 ms ei ole sattumanvarainen:
-lamppu syttyy rajatussa videossa noin 3,16 s kohdalla, ja videon
-viimeiset 2 sekuntia (ketun reaktio) on jätetty pois.
+**TÄMÄ ON AINOA KEINOTEKOINEN VIIVE AFFILIATE-KLIKIN KOHDALLA**, eli
+sivuston kalleimmassa yksittäisessä sekunnissa.
 
-**Mittaa ennen kuin pidennät.** GA4:ssä on `affiliate_click`. Jos
-klikit pysyvät ennallaan mutta kumppanin konversiot laskevat, viive
-syö juuri niitä kävijöitä, jotka olivat jo päättäneet. Silloin tämä
-poistetaan, ei säädetä. Kannattaa myös tarkistaa Adtractionin
-ehdoista, saako klikin ja laskeutumissivun väliin laittaa välisivun.
+Ensimmäinen versio katkaisi siirtymän 3 200 millisekuntiin, eli siihen
+hetkeen jossa lamppu syttyy. **Jesse halusi 20.12.2026 koko videon
+näkyviin**, joten kesto on nyt 5 400 ms (video 5,2 s ja 200 ms, jotta
+viimeinen ruutu ehtii näkyä). Suositukseni oli lyhyempi, ja perustelu
+on yhä voimassa: ketun kahden sekunnin reaktio ei kerro kävijälle
+mitään uutta, mutta maksaa kaksi sekuntia kalleimmassa kohdassa.
+
+**Mittaa tämä.** GA4:ssä on `affiliate_click`. Jos klikit pysyvät
+ennallaan mutta kumppanin konversiot laskevat, viive syö juuri niitä
+kävijöitä, jotka olivat jo päättäneet. Silloin kesto lyhennetään
+takaisin 3 200:aan tai poistetaan kokonaan. Suunta on alaspäin.
+Kannattaa myös tarkistaa Adtractionin ehdoista, saako klikin ja
+laskeutumissivun väliin laittaa välisivun.
+
+**Näkymässä ei ole etenemispalkkia eikä näkyvää ohituslinkkiä**
+(Jessen päätökset 20.12.2026). Ruudulla on vain Kettu, "Siirrymme
+palveluntarjoajalle" ja yhtiön nimi. Jos palautat palkin, sido sen
+animaation kesto `kesto`-muuttujaan: liikeherkän kävijän siirtymä on
+700 ms, ja väärän mittainen palkki on pahempi kuin ei palkkia.
+
+**Ohituslinkki on silti olemassa `sr-only`-luokalla, eikä sitä saa
+poistaa.** Syy on turvallisuus eikä estetiikka. Peitto on
+`fixed inset-0`, vieritys on lukossa ja näkymä on `aria-modal`. Jos
+ajastin ei laukea, työpöydällä pääsee pois Escillä mutta puhelimessa
+ei ole Esc-näppäintä, ja selaimen takaisin veisi pois koko
+sivustolta. Ruudunlukijalla liikkuvalla ei olisi mitään mihin
+siirtyä. `sr-only` tarkoittaa, ettei linkkiä näe kukaan hiirellä tai
+sormella; `focus:not-sr-only` tuo sen esiin vasta Tab-näppäimellä.
+Jos se joskus poistetaan, poista samalla vierityksen lukko ja
+`aria-modal`, jottei ansaa jää.
+
+**Yhtiön nimen alla ei ole selitelausetta** (Jessen päätös
+20.12.2026). Siinä luki "Teet sopimuksen suoraan yhtiön kanssa.
+Kettukilpailutus ei kerää eikä välitä tietojasi." Kahden virkkeen
+lukemiseen ei ole aikaa videon pyöriessä, ja sama asia sanotaan
+rauhassa läpinäkyvyysosiossa (CRO-kohta 8).
 
 **Siirtymä on samassa välilehdessä, eikä se ole tyylivalinta.** Nappi
 avasi ennen uuteen välilehteen. Ajastettu `window.open` estyisi
