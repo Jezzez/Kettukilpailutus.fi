@@ -188,22 +188,27 @@ export default function SiirtymaKettu({
       </h2>
 
       {/*
-        TÄMÄ LAUSE ON LUOTTAMUSLAUSE, EI TÄYTETTÄ.
+        TÄSSÄ OLI SELITELAUSE, JA JESSE POISTI SEN 20.12.2026.
 
-        Siirtymä kumppanin sivulle on se hetki, jossa kävijä miettii
-        mitä hänen tiedoilleen tapahtuu. Vastaus annetaan tässä, koska
-        kumppanin sivulla sitä ei enää anna kukaan. Väite on tosi:
-        sivusto ei kerää eikä välitä yhteystietoja, sopimus tehdään
-        suoraan yhtiön kanssa. Älä muuta tätä myyntilauseeksi.
+        Teksti oli "Teet sopimuksen suoraan yhtiön kanssa.
+        Kettukilpailutus ei kerää eikä välitä tietojasi." Se oli
+        tarkoitettu luottamuslauseeksi juuri siihen hetkeen, jossa
+        kävijä siirtyy pois sivustolta.
+
+        Poisto on perusteltu: näkymä kestää 3,2 sekuntia ja samaan
+        aikaan pyörii video. Kahden virkkeen lukemiseen ei ole aikaa,
+        joten lause ei ehtinyt tehdä tehtäväänsä vaan vei tilaa ja
+        huomiota siltä, mikä näkymässä on olennaista. Sama asia
+        sanotaan rauhassa sähkösivun läpinäkyvyysosiossa (CRO-kohta 8),
+        jossa lukijalla on aikaa.
+
+        Jos joskus lisäät tähän tekstiä, pidä se yhdessä rivissä.
       */}
-      <p className="mt-2.5 max-w-[34ch] text-center text-[13.5px] leading-relaxed text-ink/65">
-        Teet sopimuksen suoraan yhtiön kanssa. Kettukilpailutus ei kerää eikä välitä tietojasi.
-      </p>
 
       {/* Palkki kertoo, että odotus on lyhyt ja loppuu itsestään.
           Tuntematon odotus luetaan jumiutumiseksi. */}
       <div
-        className="mt-6 h-[3px] w-[min(240px,70vw)] overflow-hidden rounded-full bg-line"
+        className="mt-7 h-[3px] w-[min(240px,70vw)] overflow-hidden rounded-full bg-line"
         role="progressbar"
         aria-label="Siirtyminen käynnissä"
       >
